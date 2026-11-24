@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwsb3rgwl6spx"
-path="res://.godot/imported/switches1.png-ec2ee8e9ac8b19a4b35f148b89b94c34.ctex"
+path="res://.godot/imported/switches1.png-2cccb744d868a10e3f16d458bf5fd703.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/2DSprites/Icons/switches1.png"
-dest_files=["res://.godot/imported/switches1.png-ec2ee8e9ac8b19a4b35f148b89b94c34.ctex"]
+source_file="res://assets/Art/2DSprites/Icons/switches1.png"
+dest_files=["res://.godot/imported/switches1.png-2cccb744d868a10e3f16d458bf5fd703.ctex"]
 
 [params]
 

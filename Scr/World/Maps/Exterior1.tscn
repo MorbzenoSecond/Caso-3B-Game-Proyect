@@ -14,8 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://pxq54c0dh264" path="res://Scr/World/Elements/ChangeArea.tscn" id="11_jieit"]
 [ext_resource type="Resource" uid="uid://7nhjknp2ayb7" path="res://Resources/EnemiesInMap/MoshPunchResource.tres" id="11_w5wqd"]
 [ext_resource type="Shape3D" uid="uid://dxhuiair8w6nj" path="res://Resources/CollisionShapeSizes/ForChangeArea/2x1x1.tres" id="12_55qbt"]
+[ext_resource type="PackedScene" uid="uid://bd1jbnd1v6sy5" path="res://Scr/Combat/Movements/EarthAttack.tscn" id="12_ggaug"]
 [ext_resource type="Resource" uid="uid://ce7i2fsvitjrq" path="res://Resources/DialoguesResources/evento.dialogue" id="12_pvct3"]
-[ext_resource type="Texture2D" uid="uid://bx3d7yrmj5udn" path="res://Assets/Art/2DSprites/Captura de pantalla 2026-07-21 211148.png" id="13_pvct3"]
+[ext_resource type="Texture2D" uid="uid://bx3d7yrmj5udn" path="res://assets/Art/2DSprites/Captura de pantalla 2026-07-21 211148.png" id="13_pvct3"]
 [ext_resource type="PackedScene" uid="uid://ivr4vt84x64s" path="res://Scr/World/Elements/EventArea.tscn" id="14_s720p"]
 [ext_resource type="Resource" uid="uid://dvbgi7c5ybnkw" path="res://Resources/DialoguesResources/evento2.dialogue" id="20_hckga"]
 [ext_resource type="PackedScene" uid="uid://dmbwcusxjbv7s" path="res://Scr/World/Elements/return_to_last_checkpoint_area.tscn" id="20_qxsas"]
@@ -77,7 +78,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4404935, 0, -0.4337908)
 [node name="Enemies" type="Node3D" parent="." unique_id=76469914]
 
 [node name="Enemy" parent="Enemies" unique_id=1125951069 instance=ExtResource("2_g5fj8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48421407, 0.57582, 0.3196907)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.029937387, 0.57582, 2.1888142)
 stats = ExtResource("3_s720p")
 
 [node name="WalkingNPCInMap" parent="Enemies" unique_id=1795806094 instance=ExtResource("4_18l7l")]
@@ -96,11 +97,18 @@ omni_range = 1.328
 omni_attenuation = 3.415
 
 [node name="WalkingNPCInMap2" parent="Enemies" unique_id=1850506864 instance=ExtResource("4_18l7l")]
-transform = Transform3D(1, 0, 0, 0, 0.953717, 0.300706, 0, -0.300706, 0.953717, -1.3614869, 0.5291062, 0.3673997)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -1.3614869, 0.5291062, 0.3673997)
 EventKey = "evento1"
 event_logic_script = ExtResource("7_qxsas")
 dialogues = Array[ExtResource("8_hckga")]([ExtResource("12_pvct3")])
 stats = ExtResource("11_w5wqd")
+
+[node name="Marker3D" type="Marker3D" parent="Enemies/WalkingNPCInMap2" unique_id=1876165212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60043263, -0.100000024, 0.18136868)
+
+[node name="EarthAttack" parent="Enemies" unique_id=461099896 instance=ExtResource("12_ggaug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3710546, 0.29596317, 2.027313)
+Speed = 1.0
 
 [node name="GridMaps" type="Node3D" parent="." unique_id=1574738020]
 

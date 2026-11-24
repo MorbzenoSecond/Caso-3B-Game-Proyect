@@ -2,4 +2,4 @@
 
 [resource]
 resource_name = "128x128"
-size = Vector3(1, 0.841064, 0.001)
+size = Vector3(1, 0.841, 0.1)

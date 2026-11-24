@@ -1,7 +1,5 @@
 extends RigidBody3D
 
-
-
 var direction
 var Velocity : float = 1.0
 var enemy_data

@@ -2,4 +2,4 @@
 
 [resource]
 resource_name = "RaveousCrabClawCollision"
-size = Vector3(0.757813, 0.508286, 0.001)
+size = Vector3(0.758, 0.508, 0.1)

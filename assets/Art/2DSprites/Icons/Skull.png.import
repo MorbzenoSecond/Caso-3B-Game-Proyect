@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckqkbgt1wara7"
-path="res://.godot/imported/Skull.png-f34326e3a9de6e3c9fc9e7fa732f887b.ctex"
+path="res://.godot/imported/Skull.png-737981a35389859e867ce65ca713f28b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/2DSprites/Icons/Skull.png"
-dest_files=["res://.godot/imported/Skull.png-f34326e3a9de6e3c9fc9e7fa732f887b.ctex"]
+source_file="res://assets/Art/2DSprites/Icons/Skull.png"
+dest_files=["res://.godot/imported/Skull.png-737981a35389859e867ce65ca713f28b.ctex"]
 
 [params]
 

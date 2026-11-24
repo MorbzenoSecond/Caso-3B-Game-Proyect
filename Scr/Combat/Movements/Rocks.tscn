@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dbd84m5qmb3tq"]
+
+[ext_resource type="Texture2D" uid="uid://cxran1mbxm0m3" path="res://assets/Art/2DSprites/rock-2147359_1280.jpg" id="2_ctyat"]
+[ext_resource type="Script" uid="uid://catftk8n7x6vs" path="res://Scr/Combat/Movements/gpu_particles_3d.gd" id="2_f2xaw"]
+[ext_resource type="PackedScene" uid="uid://cq26fmvcluna7" path="res://Scr/Combat/Movements/rocksSpikes.tscn" id="2_ouv52"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2xaw"]
+shading_mode = 0
+albedo_color = Color(1, 0.3647059, 0.23137255, 1)
+albedo_texture = ExtResource("2_ctyat")
+albedo_texture_force_srgb = true
+
+[sub_resource type="Curve" id="Curve_4nlx6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.09954751, 0.70786524), -2.9346273, -2.9346273, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_a1bee"]
+curve = SubResource("Curve_4nlx6")
+
+[sub_resource type="Curve" id="Curve_ctyat"]
+_data = [Vector2(0, 0.776184), 0.0, 0.0, 0, 0, Vector2(0.8552037, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.13483155), -6.52131, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ouv52"]
+curve = SubResource("Curve_ctyat")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8svag"]
+particle_flag_rotate_y = true
+emission_shape_scale = Vector3(0.3, 0.3, 0.3)
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 1, 0)
+spread = 9.05
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+radial_velocity_min = 0.29997763
+radial_velocity_max = 0.99997765
+radial_velocity_curve = SubResource("CurveTexture_a1bee")
+gravity = Vector3(0, -33, 0)
+tangential_accel_min = -2.0000021
+tangential_accel_max = 1.9999977
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_ouv52")
+turbulence_influence_min = 0.0
+collision_mode = 1
+collision_friction = 0.8
+collision_bounce = 0.3
+collision_use_scale = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_l0ha8"]
+size = Vector3(0.03, 0.03, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nb4d6"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Rocks" type="Node3D" unique_id=1803864210]
+process_mode = 3
+script = ExtResource("2_f2xaw")
+rockSpikes = ExtResource("2_ouv52")
+spikeDelay = 0.15
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1408947763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.077646315, 0)
+material_override = SubResource("StandardMaterial3D_f2xaw")
+amount = 40
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_8svag")
+draw_pass_1 = SubResource("BoxMesh_l0ha8")
+
+[node name="Timer" type="Timer" parent="GPUParticles3D" unique_id=1970823373]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="GPUParticles3D" unique_id=1531224917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43560514, 0)
+size = Vector3(3, 0.5, 3)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1444767908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.037281662, 0)
+omni_range = 0.4
+omni_attenuation = 4.611
+
+[node name="Timer" type="Timer" parent="." unique_id=457121538]
+wait_time = 4.0
+autostart = true
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1965155018]
+process_mode = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=450002623]
+shape = SubResource("BoxShape3D_nb4d6")
+debug_color = Color(0.9529412, 0, 0.5529412, 1)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

@@ -1,0 +1,97 @@
+[gd_scene format=4 uid="uid://cq26fmvcluna7"]
+
+[ext_resource type="Texture2D" uid="uid://c6c314alewgwo" path="res://assets/Art/3DModels/bloque.png" id="1_dtps1"]
+
+[sub_resource type="Animation" id="Animation_calvh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.20341058, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sdmba"]
+resource_name = "out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.8666667, 1),
+"transitions": PackedFloat32Array(1, -2, -2, 1),
+"update": 0,
+"values": [Vector3(0, -0.20341058, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, -0.20341058, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8wbff"]
+_data = {
+&"RESET": SubResource("Animation_calvh"),
+&"out": SubResource("Animation_sdmba")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5rbot"]
+resource_name = "x"
+albedo_texture = ExtResource("1_dtps1")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_a4q5t"]
+_surfaces = [{
+"aabb": AABB(-0.08, 0, -0.08, 0.16, 0.16, 0.16),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgABAAQABQADAAAAAgAFAAAAAwAGAAEAAQAGAAQABQAGAAMABAAHAAIABwAFAAIABgAHAAQABwAGAAUA"),
+"name": "x",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD/////AAAAAP//AAAAAP///////wAAAAAAAAAAAAD/////AAAAAAAAAAD//wAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_calvh"]
+_surfaces = [{
+"aabb": AABB(-0.08, 0, -0.08, 0.16, 0.16, 0.16),
+"attribute_data": PackedByteArray("/z//PwAA/z//PwAAAAAAAP9//z//P/8//38AAP8/AAD/v/8//3//P/+/AAD/fwAA////P/+//z///wAA/78AAP8//38AAP9//z//PwAA/z//P/+/AAD/v/8//38AAP9/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
+"material": SubResource("StandardMaterial3D_5rbot"),
+"name": "x",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAD/////VNUAAP//AABU1f///////1TV/////wAAVNX//wAA//9U1f//AAAAAFTVAAAAAP//VNUAAAAAAABU1QAAAAAAAP////8AAAAA//8AAP//AAD///////8AAP////8AAP//AIAAAAAA//8AgP///////wCAAAD/////AIAAAAAA////vwAAAAAAAP+/AAD//////78AAP//AAD/v///AAAAAP+///8AAP///7//////AAD/v/////////+/qqqqqqqqqqqqqqqqqqqqqqoqVNWqKlTVqipU1aoqVNX/f////3////9/////f////3////9/////f////3////9/////f////3////9/////fwAA/38AAP9/AAD/fwAA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_a4q5t")
+
+[node name="RocksSpikes" type="Node3D" unique_id=861142769]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=366253884]
+libraries/ = SubResource("AnimationLibrary_8wbff")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=605962307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20341058, 0)
+mesh = SubResource("ArrayMesh_calvh")

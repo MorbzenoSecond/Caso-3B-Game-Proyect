@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvs4i5thex2gf"]
 
 [ext_resource type="Script" uid="uid://dx3oxnl8oom4f" path="res://Scr/Entities/InWorld/WalkingPlayerInMap.gd" id="1_o60ur"]
-[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://Assets/Art/2DSprites/Cangrejos.png" id="2_o60ur"]
+[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://assets/Art/2DSprites/Cangrejos.png" id="2_o60ur"]
 [ext_resource type="Resource" uid="uid://dc8ychgbrs3im" path="res://Resources/EnemiesInMap/PlayerResource.tres" id="2_ug84t"]
 [ext_resource type="Script" uid="uid://xiscktksb6o4" path="res://Scr/SpecialEffects/AnimatedSprites.gd" id="3_mg1ux"]
 [ext_resource type="Script" uid="uid://srhxtk46w3b7" path="res://Scr/Core/State_Machine.gd" id="5_ug84t"]

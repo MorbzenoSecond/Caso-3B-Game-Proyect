@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://6nn1bxone1ag"
-path="res://.godot/imported/button_noice.mp3-4bd722617f44e74fd506fbe728ddee50.mp3str"
+path="res://.godot/imported/button_noice.mp3-8061d7401322228e9ff5e4b0ae3c6d32.mp3str"
 
 [deps]
 
-source_file="res://Assets/Sounds/Effects/button_noice.mp3"
-dest_files=["res://.godot/imported/button_noice.mp3-4bd722617f44e74fd506fbe728ddee50.mp3str"]
+source_file="res://assets/Sounds/Effects/button_noice.mp3"
+dest_files=["res://.godot/imported/button_noice.mp3-8061d7401322228e9ff5e4b0ae3c6d32.mp3str"]
 
 [params]
 

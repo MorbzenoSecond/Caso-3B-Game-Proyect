@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b7sgv8ur6s2cs" path="res://Scr/Entities/InWorld/WalkingFriendInMap.gd" id="1_ujrc8"]
 [ext_resource type="SpriteFrames" uid="uid://cq2w4psg8w4bh" path="res://Resources/SpriteFramesResources/ClampCore.tres" id="2_ujrc8"]
 [ext_resource type="Script" uid="uid://xiscktksb6o4" path="res://Scr/SpecialEffects/AnimatedSprites.gd" id="3_wlcig"]
-[ext_resource type="AudioStream" uid="uid://bl1i8posrhbmp" path="res://Assets/Sounds/Effects/tindeck_1.mp3" id="4_5aqfh"]
+[ext_resource type="AudioStream" uid="uid://bl1i8posrhbmp" path="res://assets/Sounds/Effects/tindeck_1.mp3" id="4_5aqfh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ujrc8"]
 radius = 0.0637439
@@ -143,7 +143,7 @@ _data = {
 }
 
 [node name="WalkingFriendInMap" type="CharacterBody3D" unique_id=319677771]
-transform = Transform3D(1, 0, 0, 0, 0.953717, 0.300706, 0, -0.300706, 0.953717, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_ujrc8")

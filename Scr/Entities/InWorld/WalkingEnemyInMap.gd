@@ -20,6 +20,7 @@ func _ready() -> void:
 	original_position = global_position
 
 func prepare_fight():
+	
 	await prepare_fight_data()
 	
 	get_parent().get_parent().prepare_fight_scenary(enemy_dictionary_to_fight, enemies_nodes_involucrated)

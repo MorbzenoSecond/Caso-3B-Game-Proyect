@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bhvxr57njetyq" path="res://Scr/Combat/BodyPart.gd" id="1_tysps"]
 [ext_resource type="Shader" uid="uid://38e3cy23ef31" path="res://Resources/ShaderResources/outliner.gdshader" id="2_yncbf"]
-[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://Assets/Art/2DSprites/Cangrejos.png" id="3_s3asn"]
+[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://assets/Art/2DSprites/Cangrejos.png" id="3_s3asn"]
 [ext_resource type="Script" uid="uid://xiscktksb6o4" path="res://Scr/SpecialEffects/AnimatedSprites.gd" id="4_shcei"]
 [ext_resource type="Shape3D" uid="uid://cm0h38xmv1nsf" path="res://Resources/CollisionShapeSizes/ForFightCollisions/RaveousCrabClawCollision.tres" id="5_24h08"]
 [ext_resource type="Script" uid="uid://piy76r4fvxt3" path="res://Scr/Combat/live_bar.gd" id="6_slxkr"]
-[ext_resource type="Texture2D" uid="uid://72a3ar8efein" path="res://Assets/Art/2DSprites/Sprite-0003.png" id="7_60opg"]
-[ext_resource type="Texture2D" uid="uid://bueoqsuh6nh8y" path="res://Assets/Art/2DSprites/Sprite-0001.png" id="8_uerte"]
-[ext_resource type="Texture2D" uid="uid://b5nhdx7b6jcga" path="res://Assets/Art/2DSprites/magic_bar.png" id="9_pdi4l"]
-[ext_resource type="Texture2D" uid="uid://dw78dcpnk4xcw" path="res://Assets/Art/2DSprites/Sprite-0002.png" id="10_tjywv"]
+[ext_resource type="Texture2D" uid="uid://72a3ar8efein" path="res://assets/Art/2DSprites/Sprite-0003.png" id="7_60opg"]
+[ext_resource type="Texture2D" uid="uid://bueoqsuh6nh8y" path="res://assets/Art/2DSprites/Sprite-0001.png" id="8_uerte"]
+[ext_resource type="Texture2D" uid="uid://b5nhdx7b6jcga" path="res://assets/Art/2DSprites/magic_bar.png" id="9_pdi4l"]
+[ext_resource type="Texture2D" uid="uid://dw78dcpnk4xcw" path="res://assets/Art/2DSprites/Sprite-0002.png" id="10_tjywv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xi7b8"]
 render_priority = 0
@@ -82,7 +82,7 @@ script = ExtResource("1_tysps")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=951464659]
 process_mode = 3
-transform = Transform3D(1, 0, 0, 0, 0.953717, 0.300706, 0, -0.300706, 0.953717, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_xi7b8")
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_k4r0q")
@@ -92,11 +92,11 @@ script = ExtResource("4_shcei")
 [node name="Area3D" type="Area3D" parent="." unique_id=351656627]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1570847584]
-transform = Transform3D(1, 0, 0, 0, 0.953717, 0.300706, 0, -0.300706, 0.953717, 0, -0.35, 0.11)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, -0.35, 0.11)
 shape = ExtResource("5_24h08")
 
 [node name="LiveBar" type="Sprite3D" parent="." unique_id=1963041889]
-transform = Transform3D(1, 0, 0, 0, 0.953717, 0.300706, 0, -0.300706, 0.953717, 0, 0.49372, -0.0433117)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0.24158818, -0.0433117)
 texture_filter = 0
 texture = SubResource("ViewportTexture_gfuct")
 script = ExtResource("6_slxkr")

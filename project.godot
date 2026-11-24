@@ -67,6 +67,7 @@ folder_colors={
 "res://SaveFiles/ResumeSaveFile/": "orange",
 "res://Scr/": "red",
 "res://Scr/Combat/": "orange",
+"res://Scr/Combat/Movements/": "yellow",
 "res://Scr/Core/": "orange",
 "res://Scr/Entities/": "orange",
 "res://Scr/Entities/InFight/": "yellow",

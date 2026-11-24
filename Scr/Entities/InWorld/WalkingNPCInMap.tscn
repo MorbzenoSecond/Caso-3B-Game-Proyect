@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c7d7lhxau3e8u" path="res://Resources/EnemiesInMap/WalkingNeutralInMap.gd" id="1_y4w25"]
 [ext_resource type="SpriteFrames" uid="uid://bqdfn5sk2byo7" path="res://Resources/SpriteFramesResources/MoshPunch.tres" id="2_hon2w"]
 [ext_resource type="Script" uid="uid://xiscktksb6o4" path="res://Scr/SpecialEffects/AnimatedSprites.gd" id="3_qpvwn"]
-[ext_resource type="AudioStream" uid="uid://bl1i8posrhbmp" path="res://Assets/Sounds/Effects/tindeck_1.mp3" id="4_wrtts"]
+[ext_resource type="AudioStream" uid="uid://bl1i8posrhbmp" path="res://assets/Sounds/Effects/tindeck_1.mp3" id="4_wrtts"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fcftc"]
 size = Vector3(0.14, 0.204, 0.083)
@@ -144,7 +144,7 @@ _data = {
 }
 
 [node name="WalkingNeutralInMap" type="CharacterBody3D" unique_id=801308884]
-transform = Transform3D(1, 0, 0, 0, 0.953717, 0.300706, 0, -0.300706, 0.953717, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 collision_layer = 7
 collision_mask = 7
 script = ExtResource("1_y4w25")

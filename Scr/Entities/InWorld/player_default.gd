@@ -13,8 +13,6 @@ func Physics_Update(delta: float) -> void:
 		parent.velocity.y = parent.JUMP_VELOCITY
 	
 	var direction : Vector3 = (parent.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
-	print(parent.velocity)
 	if direction:
 		
 		parent.velocity.x = direction.x * parent.stats.RUN_MAX_SPEED

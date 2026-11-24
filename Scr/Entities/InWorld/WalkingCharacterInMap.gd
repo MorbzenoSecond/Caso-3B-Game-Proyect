@@ -35,12 +35,12 @@ func set_sprite_frames() -> void:
 	sprite.set_collision_size()
 
 func create_map():
+	if GameDataManager.MAIN:
+		var parent_node = GameDataManager.MAIN.mini_map.maps
 
-	var parent_node = GameDataManager.MAIN.mini_map.maps
-
-	var sprite = Sprite2D.new()
-	sprite.texture = icon
-	parent_node.add_child(sprite)
-	sprite.z_index = 1
-	sprite.position =  Vector2(global_position.x,global_position.z) * 50 
-	map_sprite = sprite
+		var sprite = Sprite2D.new()
+		sprite.texture = icon
+		parent_node.add_child(sprite)
+		sprite.z_index = 1
+		sprite.position =  Vector2(global_position.x,global_position.z) * 50 
+		map_sprite = sprite
