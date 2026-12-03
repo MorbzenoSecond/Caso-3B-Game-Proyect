@@ -11,16 +11,12 @@ script = ExtResource("5_ikupa")
 character = ExtResource("3_y5ja2")
 RUN_MAX_SPEED = 0.2
 ACCELERATION = 3.0
-SpecialActions = Array[ExtResource("1_y5ja2")]([])
-SmartEnemy = false
 enemy_data = {
 "Enemies": [{
 "level": 2,
-"name": "AggroShell"
+"name": "Witch"
 }]
 }
 body_collision_type = ExtResource("2_u2c61")
-body_collision_position = Vector3(0, 0, 0)
 character_area_collision_type = ExtResource("4_0lw3d")
-character_area_collision_position = Vector3(0, 0, 0)
 metadata/_custom_type_script = "uid://ba00fspq8q8te"

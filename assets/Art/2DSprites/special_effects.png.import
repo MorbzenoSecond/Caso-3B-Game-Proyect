@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cosnsd604od4b"
-path.s3tc="res://.godot/imported/special_effects.png-95195df85f85f8baf311be19627c5e8f.s3tc.ctex"
+path="res://.godot/imported/special_effects.png-95195df85f85f8baf311be19627c5e8f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/Art/2DSprites/special_effects.png"
-dest_files=["res://.godot/imported/special_effects.png-95195df85f85f8baf311be19627c5e8f.s3tc.ctex"]
+dest_files=["res://.godot/imported/special_effects.png-95195df85f85f8baf311be19627c5e8f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

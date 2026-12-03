@@ -1,7 +1,11 @@
 extends Control
 
+@export var FightResourceStats : FightMovementsResource
+
 @onready var fight_scene = get_parent().get_parent()
 @onready var origin_character = $"../../"
+@onready var FIGHT_SCENE_PATH = get_parent().get_parent()
+var selected_attack
 
 var appear_tween : Tween
 
@@ -38,8 +42,12 @@ func appear_animation():
 	appear_tween = create_tween()
 	appear_tween.set_ease(Tween.EASE_OUT)
 
+	appear_tween.tween_property(self, "visible", true, 0)
 	appear_tween.tween_property(self, "modulate", Color("ffffff00"), 0)
 	appear_tween.tween_property(self, "modulate", Color("ffffff"), 0.25)
+	
+	for button : TextureButton in $MenuControl.get_children():
+		button.disabled = false
 
 func disappear_animation():
 	if appear_tween:
@@ -51,6 +59,10 @@ func disappear_animation():
 
 	appear_tween.tween_property(self, "modulate", Color("ffffff"), 0)
 	appear_tween.tween_property(self, "modulate", Color("ffffff00"), 0.25)
+	appear_tween.tween_property(self, "visible", false, 0)
+	
+	for button : TextureButton in $MenuControl.get_children():
+		button.disabled = true
 
 func _on_movement_button_button_down() -> void:
 	await clean()
@@ -61,6 +73,7 @@ func _on_movement_button_button_down() -> void:
 func _on_objects_button_button_down() -> void:
 	await clean()
 	scale_tween($MenuControl/ObjectsButton)
+	
 	if fight_scene:
 		fight_scene.prepare_item_options(origin_character)
 

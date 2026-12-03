@@ -9,7 +9,6 @@
 [resource]
 script = ExtResource("2_f2kfa")
 character = ExtResource("2_el0j4")
-RUN_MAX_SPEED = 0.2
 ACCELERATION = 1.0
 enemy_data = {
 "Enemies": [{

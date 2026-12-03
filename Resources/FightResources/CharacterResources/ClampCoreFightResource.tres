@@ -24,7 +24,9 @@ resource_name = "Shoot"
 script = ExtResource("7_h38h6")
 ShootType = ExtResource("5_mgctf")
 VisualEffect = Array[PackedScene]([ExtResource("6_83p6j")])
+attack_target = 1
 attack_effect = 2
+movement_uses_mouse_follower = true
 metadata/_custom_type_script = "uid://cwsj3y0oxnuja"
 
 [resource]
@@ -36,4 +38,5 @@ base_energy = 1.0
 base_natural_recuperation = 1.0
 base_damage = 3.0
 BodyParts = Array[ExtResource("1_ukjkq")]([SubResource("Resource_74huw")])
+input_color = Color(1, 0.9882353, 0.2509804, 1)
 metadata/_custom_type_script = "uid://bw3watrbs53ld"

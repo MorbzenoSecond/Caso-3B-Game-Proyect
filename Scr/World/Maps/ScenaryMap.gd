@@ -16,7 +16,6 @@ class_name ScenaryMap
 
 @onready var enemies = $Enemies
 
-
 func prepare_fight_scenary(enemy_data, enemy_nodes):
 	GameDataManager.MAIN.start_fight(enemy_data, scenary_fight_ground, scenary_fight_music, enemy_nodes)
 

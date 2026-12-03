@@ -1,3 +1,4 @@
+
 extends WalkingNPCInMap
 class_name WalkingEnemyInMap
 
@@ -20,10 +21,10 @@ func _ready() -> void:
 	original_position = global_position
 
 func prepare_fight():
-	
-	await prepare_fight_data()
-	
-	get_parent().get_parent().prepare_fight_scenary(enemy_dictionary_to_fight, enemies_nodes_involucrated)
+	if !GameDataManager.MAIN.is_fight_active:
+		await prepare_fight_data()
+		
+		get_parent().get_parent().prepare_fight_scenary(enemy_dictionary_to_fight, enemies_nodes_involucrated)
 
 func prepare_fight_data():
 	enemies_nodes_involucrated.clear()

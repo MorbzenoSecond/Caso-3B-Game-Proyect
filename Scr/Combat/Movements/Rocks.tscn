@@ -53,7 +53,7 @@ collision_use_scale = true
 size = Vector3(0.03, 0.03, 0.03)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nb4d6"]
-size = Vector3(0.5, 0.5, 0.5)
+size = Vector3(0.2, 0.2, 0.2)
 
 [node name="Rocks" type="Node3D" unique_id=1803864210]
 process_mode = 3
@@ -70,18 +70,13 @@ process_material = SubResource("ParticleProcessMaterial_8svag")
 draw_pass_1 = SubResource("BoxMesh_l0ha8")
 
 [node name="Timer" type="Timer" parent="GPUParticles3D" unique_id=1970823373]
-wait_time = 5.0
+wait_time = 3.0
 one_shot = true
 autostart = true
 
 [node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="GPUParticles3D" unique_id=1531224917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43560514, 0)
 size = Vector3(3, 0.5, 3)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1444767908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.037281662, 0)
-omni_range = 0.4
-omni_attenuation = 4.611
 
 [node name="Timer" type="Timer" parent="." unique_id=457121538]
 wait_time = 4.0
@@ -90,7 +85,7 @@ autostart = true
 [node name="Area3D" type="Area3D" parent="." unique_id=1965155018]
 process_mode = 3
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=450002623]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=450002623 groups=["AlliBodyPart"]]
 shape = SubResource("BoxShape3D_nb4d6")
 debug_color = Color(0.9529412, 0, 0.5529412, 1)
 

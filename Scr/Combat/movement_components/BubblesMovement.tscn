@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d1h3gskksikjt"]
+
+[ext_resource type="Script" uid="uid://5y1lxkur83nc" path="res://Scr/Combat/movement_components/bubbles_movement.gd" id="1_wwtvp"]
+
+[node name="BubblesMovement" type="Node3D" unique_id=1733518914]
+script = ExtResource("1_wwtvp")

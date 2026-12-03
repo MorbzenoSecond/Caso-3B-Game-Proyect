@@ -1,4 +1,3 @@
-@tool
 extends Node3D
 
 @onready var hit_position_1 = $Node3D/HitPosition1
@@ -7,10 +6,14 @@ extends Node3D
 @onready var actions_positions = $ActionsPosition
 @onready var original_position = global_position
 @onready var FIGHT_SCENE_PATH = get_parent().get_parent()
+@onready var flare = $Marker3D/Sprite3D
 
 @export var FightResourceStats : FightMovementsResource
 
 const BODY_PART_SCENE = preload("res://Scr/Combat/body_part.tscn")
+
+# test_tools
+@onready var shield_status : AnimatedSprite3D = $AnimatedSprite3D
 
 var true_damage : float = 0.0
 var true_speed : float = 0.0
@@ -21,9 +24,22 @@ var selected_attack : Resource
 var true_energy_capacity : float
 var true_energy_recuperation : float
 var actual_energy_capacity : float
+var is_entity_ally : bool
+
+const max_defense_delay : float = 0.3
+var defense_delay : float = 0.3
+var defense_executed_delay : float = 1.4
+const max_defense_executed_delay : float = 1.4
+
+var can_input : bool = true
 
 #region Setup Region
 func _ready() -> void:
+	var mat : ShaderMaterial = flare.material_override 
+	if mat:
+		mat = mat.duplicate() as ShaderMaterial
+		flare.material_override = mat
+
 	await get_tree().process_frame
 	original_position = global_position
 
@@ -32,10 +48,14 @@ func setup(character_data : Dictionary):
 		data = character_data
 		match character_data["type"] as String:
 			"player":
+				shield_status.visible = true
+				is_entity_ally = true
 				hit_position_1.position.x = 0.2
 				hit_position_2.position.x = 0.7
 				hit_position_3.position.x = 0.15
 			"enemy":
+				shield_status.visible = false
+				is_entity_ally = false
 				hit_position_1.position.x = -0.2
 				hit_position_2.position.x = -0.75
 				hit_position_3.position.x = -0.15
@@ -62,7 +82,6 @@ func setup(character_data : Dictionary):
 				if body_part.main_body_part:
 					main_body_part = scene
 
-				scene.parent_enemy = self
 				body_parts.append(scene)
 
 				render_priority_index -= 1
@@ -82,6 +101,19 @@ func level_stats_scalling():
 #endregion
 
 func basic_attack(target_nodes: Array):
+	var selected_entities : Array
+	if is_entity_ally:
+		FIGHT_SCENE_PATH.set_entities_inputs_comants("Attack", [self])
+		if selected_attack.movement_uses_mouse_follower:
+			FIGHT_SCENE_PATH.mouse_follower.set_entities_inputs_comants([self])
+		FIGHT_SCENE_PATH.mouse_follower.appear_tween()
+	else:
+		for node in target_nodes:
+			selected_entities.append(node.origin_entity)
+			FIGHT_SCENE_PATH.mouse_follower.appear_tween()
+		if selected_attack.movement_uses_mouse_follower:
+			FIGHT_SCENE_PATH.mouse_follower.set_entities_inputs_comants(selected_entities)
+		FIGHT_SCENE_PATH.set_entities_inputs_comants("Defend", selected_entities)
 	var effect: String = ""
 	match selected_attack.attack_effect:
 		selected_attack.attackEffect.neutral:
@@ -97,11 +129,32 @@ func basic_attack(target_nodes: Array):
 	var i
 	if selected_attack:
 		i = selected_attack
+		
 		i.executed(effect, self, target_nodes)
 		return
 
 func activate(status):
 	main_body_part.animated_sprite_3D.set_process(status)
+
+func activate_input():
+	if defense_executed_delay >= max_defense_executed_delay:
+		defense_executed_delay = 0
+		defense_delay = 0
+
+func _process(delta: float) -> void:
+	if defense_delay <= max_defense_delay:
+		defense_delay += delta
+		shield_status.animation = "Green"
+		can_input = false
+		return
+
+	if defense_executed_delay <= max_defense_executed_delay:
+		defense_executed_delay += delta
+		shield_status.animation = "Yellow"
+		
+		return
+	shield_status.animation = "None"
+	can_input = true
 
 func provoque():
 	var turns = 3
@@ -132,7 +185,7 @@ func opponent_attack_logic():
 				var player_in_foccused : bool = false
 				for entity in FIGHT_SCENE_PATH.focussed_entities:
 
-					if entity["BodyPart"].parent_enemy.data["type"] == "player":
+					if entity["BodyPart"].origin_entity.data["type"] == "player":
 						selected_characters.append(entity["BodyPart"])
 						player_in_foccused = true
 						break
@@ -152,7 +205,7 @@ func opponent_attack_logic():
 
 func attack(damage_type, damage, Character_node : Node3D):
 	Character_node.get_damage(damage_type, selected_attack.damage_multiplicator, damage)
-
+	
 func _activate_turn():
 	selected_attack = null
 	main_body_part.liveBarNode.update_progress_bar(true_energy_capacity, true_energy_recuperation,actual_energy_capacity)
@@ -173,6 +226,7 @@ func pick_random_character() -> Node3D:
 		if combatiente["type"] == "player" and combatiente["able_to_fight"]:
 			characters.append(combatiente["node"])
 	return characters.pick_random().body_parts.pick_random()
+
 # esto es temporal
 func character_down():
 	for body_part : Node3D in $BodyParts.get_children():

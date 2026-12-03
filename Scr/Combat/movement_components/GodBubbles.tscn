@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://bqjmtm3rm0dok"]
+
+[ext_resource type="Script" uid="uid://bubr5kbf5lqu" path="res://Scr/Combat/movement_components/bubbles.gd" id="1_3tye5"]
+[ext_resource type="PackedScene" uid="uid://cqeyj8ghalk2v" path="res://Scr/Entities/Projectiles/SpecialEffects/visual_effect_purple.tscn" id="2_yitqw"]
+[ext_resource type="AudioStream" uid="uid://bh6nafdvhlsfq" path="res://assets/Sounds/Effects/golpe.wav" id="3_nm7kw"]
+[ext_resource type="Texture2D" uid="uid://bhcry4w3e65lx" path="res://assets/Art/2DSprites/Icons/background_map.png" id="3_yitqw"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nb4d6"]
+radius = 0.16191332
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_28vkp"]
+load_path = "res://.godot/imported/Captura de pantalla 2026-06-18 143335.png-41b8fe9cd5d4aeb02297c6930767740f.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3tye5"]
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("CompressedTexture2D_28vkp")
+emission_enabled = true
+emission = Color(1.5238595, 0, 1.6608336, 1)
+emission_energy_multiplier = 0.5
+emission_on_uv2 = true
+
+[sub_resource type="Curve" id="Curve_qdqv2"]
+_data = [Vector2(0, 0.776184), 0.0, 0.0, 0, 0, Vector2(0.70979, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -6.52131, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_q0eea"]
+curve = SubResource("Curve_qdqv2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yitqw"]
+emission_shape_scale = Vector3(0.1, 0.1, 0.1)
+emission_shape = 1
+emission_sphere_radius = 10.0
+angle_min = -179.99998
+angle_max = 180.00002
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, 180, 180)
+rotation_3d_max = Vector3(0, 0, 0)
+initial_velocity_min = -2.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, -0.1, 0)
+scale_min = 10.0
+scale_max = 30.0
+scale_curve = SubResource("CurveTexture_q0eea")
+turbulence_influence_min = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nm7kw"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.20442814, 0.6739067, 1)
+albedo_texture = SubResource("CompressedTexture2D_28vkp")
+emission_enabled = true
+emission = Color(2.0217483, 1.4102796, 2.0217483, 1)
+emission_on_uv2 = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dcnii"]
+emission_shape_scale = Vector3(0.1, 0.1, 0.1)
+emission_shape = 1
+emission_sphere_radius = 12.87
+angle_min = -310.9
+angle_max = 180.00002
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, 180, 180)
+rotation_3d_max = Vector3(0, 0, 0)
+gravity = Vector3(0, -0.1, 0)
+scale_min = 0.29999998
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_q0eea")
+color = Color(0.6953125, 0.07627513, 0, 1)
+turbulence_influence_min = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0md0t"]
+albedo_texture = ExtResource("3_yitqw")
+emission_enabled = true
+normal_scale = -6.11
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_nm7kw"]
+material = SubResource("StandardMaterial3D_0md0t")
+
+[node name="Bubbles" type="Node3D" unique_id=1691864513]
+script = ExtResource("1_3tye5")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1776537305]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=942731903]
+shape = SubResource("SphereShape3D_nb4d6")
+
+[node name="VisualEffectPurple" parent="Area3D" unique_id=1678506717 instance=ExtResource("2_yitqw")]
+
+[node name="GPUParticles3D" parent="Area3D/VisualEffectPurple" index="1" unique_id=1314973460]
+material_override = SubResource("StandardMaterial3D_3tye5")
+amount = 25
+process_material = SubResource("ParticleProcessMaterial_yitqw")
+
+[node name="GPUParticles3D2" parent="Area3D/VisualEffectPurple" index="2" unique_id=522961096]
+material_override = SubResource("StandardMaterial3D_nm7kw")
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_dcnii")
+draw_pass_1 = SubResource("RibbonTrailMesh_nm7kw")
+
+[node name="VisualEffectPurple" parent="Area3D/VisualEffectPurple/GPUParticles3D2" index="1" unique_id=1344514076 instance=ExtResource("2_yitqw")]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1194473017]
+stream = ExtResource("3_nm7kw")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]
+
+[editable path="Area3D/VisualEffectPurple"]

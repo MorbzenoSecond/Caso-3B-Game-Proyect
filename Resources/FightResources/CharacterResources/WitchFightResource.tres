@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FightMovementsResource" format=3 uid="uid://dluu0ji4g5jfk"]
+
+[ext_resource type="Script" uid="uid://dmmvynklhh8f0" path="res://Resources/FightResources/MovementsScripts/BodyParts.gd" id="1_o7fn2"]
+[ext_resource type="SpriteFrames" uid="uid://cilffntik2n2v" path="res://Resources/SpriteFramesResources/Witch.tres" id="2_nb7ie"]
+[ext_resource type="Script" uid="uid://c0gecm4ujy755" path="res://Resources/FightResources/MovementsScripts/FightMovements.gd" id="2_vdvfb"]
+[ext_resource type="Script" uid="uid://bw3watrbs53ld" path="res://Resources/FightResources/CharacterResources/FightResourceScript.gd" id="3_nb7ie"]
+[ext_resource type="Shape3D" uid="uid://cm0h38xmv1nsf" path="res://Resources/CollisionShapeSizes/ForFightCollisions/RaveousCrabClawCollision.tres" id="3_uh5dp"]
+[ext_resource type="Script" uid="uid://btjxturh5ak8q" path="res://Resources/FightResources/MovementsScripts/Armaguedon.gd" id="4_nb7ie"]
+
+[sub_resource type="Resource" id="Resource_uh5dp"]
+script = ExtResource("1_o7fn2")
+character = ExtResource("2_nb7ie")
+main_body_part = true
+local_life = 100000.0
+local_defense = 1000.0
+local_fire_defense = 1000.0
+shape3D = ExtResource("3_uh5dp")
+metadata/_custom_type_script = "uid://dmmvynklhh8f0"
+
+[sub_resource type="Resource" id="Resource_lupsv"]
+resource_name = "ARMAGEDDON"
+script = ExtResource("4_nb7ie")
+attack_target = 1
+attack_effect = 2
+metadata/_custom_type_script = "uid://btjxturh5ak8q"
+
+[resource]
+script = ExtResource("3_nb7ie")
+SpecialActions = Array[ExtResource("2_vdvfb")]([SubResource("Resource_lupsv")])
+base_speed = 100.0
+base_energy = 100.0
+base_natural_recuperation = 100.0
+base_damage = 100.0
+BodyParts = Array[ExtResource("1_o7fn2")]([SubResource("Resource_uh5dp")])
+metadata/_custom_type_script = "uid://bw3watrbs53ld"

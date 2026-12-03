@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://byj6rebosvmrk"]
+
+[ext_resource type="Script" uid="uid://b1m3d2hnduxjh" path="res://Scr/Combat/Movements/item_visual.gd" id="1_m6b0k"]
+[ext_resource type="Texture2D" uid="uid://c6d5tlssuuwdn" path="res://assets/Art/2DSprites/Icons/Potion.png" id="2_xsg2e"]
+
+[sub_resource type="Animation" id="Animation_xsg2e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7lred"]
+resource_name = "new_animation"
+length = 1.3
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker_2",
+"time": 1.3
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker",
+"time": 0.0
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.3),
+"transitions": PackedFloat32Array(0.16493885, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -9.424778)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vms72"]
+_data = {
+&"RESET": SubResource("Animation_xsg2e"),
+&"new_animation": SubResource("Animation_7lred")
+}
+
+[node name="ItemVisual" type="Node3D" unique_id=1880368077]
+script = ExtResource("1_m6b0k")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2038574768]
+texture_filter = 0
+texture = ExtResource("2_xsg2e")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=383962680]
+libraries/ = SubResource("AnimationLibrary_vms72")

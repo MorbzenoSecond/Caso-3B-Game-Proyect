@@ -2,14 +2,13 @@
 
 [ext_resource type="Script" uid="uid://ngsy3j5wnxdx" path="res://Scr/Core/main.gd" id="1_g4gp3"]
 [ext_resource type="PackedScene" uid="uid://bvs4i5thex2gf" path="res://Scr/Entities/InWorld/WalkingPlayerInMap.tscn" id="2_5jks7"]
-[ext_resource type="AudioStream" uid="uid://bqq3fry046c2" path="res://Assets/Sounds/Music/fight_theme.wav" id="2_yfnky"]
+[ext_resource type="AudioStream" uid="uid://bqq3fry046c2" path="res://assets/Sounds/Music/fight_theme.wav" id="2_yfnky"]
 [ext_resource type="Environment" uid="uid://dtk38670brqxw" path="res://Resources/SkyMaterial/ExteriorSkyMaterial.tres" id="3_qvhdm"]
 [ext_resource type="Script" uid="uid://bybq0lrbwmyit" path="res://Scr/Core/pivote.gd" id="3_yfnky"]
 [ext_resource type="Script" uid="uid://di13krw3aiy81" path="res://Scr/Core/CameraControl.gd" id="4_nxd7e"]
-[ext_resource type="Resource" uid="uid://dc8ychgbrs3im" path="res://Resources/EnemiesInMap/PlayerResource.tres" id="5_yfnky"]
 [ext_resource type="Script" uid="uid://dnvgkm2u33mbv" path="res://Scr/Core/EventRunner.gd" id="8_dmanu"]
 [ext_resource type="Shader" uid="uid://06d4oyvcvoxu" path="res://Resources/ShaderResources/post.gdshader" id="8_qvhdm"]
-[ext_resource type="Texture2D" uid="uid://cwxru8cmum51r" path="res://Assets/Art/2DSprites/godot lol.png" id="10_rkan4"]
+[ext_resource type="Texture2D" uid="uid://cwxru8cmum51r" path="res://assets/Art/2DSprites/godot lol.png" id="10_rkan4"]
 [ext_resource type="PackedScene" uid="uid://drm20f5d6s4fm" path="res://Scr/UI/Menus/mini_map_control.tscn" id="11_qcksj"]
 [ext_resource type="PackedScene" uid="uid://c70l7sb5np6ux" path="res://Scr/UI/Menus/bars_control.tscn" id="12_dy0cy"]
 
@@ -87,16 +86,16 @@ process_mode = 3
 script = ExtResource("1_g4gp3")
 
 [node name="NodoDePelea" type="Node3D" parent="." unique_id=1471778054]
-process_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 
 [node name="WorldNode" type="Node3D" parent="." unique_id=1905709694 groups=["WorldNode"]]
-process_mode = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1284989687]
 libraries/ = SubResource("AnimationLibrary_7mycd")
 
 [node name="MusicAudio" type="AudioStreamPlayer" parent="." unique_id=2104534470]
 stream = ExtResource("2_yfnky")
+volume_db = -20.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1046788296]
 environment = ExtResource("3_qvhdm")
@@ -105,7 +104,6 @@ environment = ExtResource("3_qvhdm")
 
 [node name="MainCharacterWorld" parent="GameParty" unique_id=413355732 groups=["PLAYER"] instance=ExtResource("2_5jks7")]
 process_mode = 1
-stats = ExtResource("5_yfnky")
 icon = ExtResource("10_rkan4")
 
 [node name="pivote" type="Node3D" parent="GameParty/MainCharacterWorld" unique_id=1654025448]

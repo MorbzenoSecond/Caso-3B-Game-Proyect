@@ -1,7 +1,7 @@
 extends Node3D
 
 @onready var myself : Array = [self]
-@onready var parent_enemy = get_parent().get_parent()
+@onready var origin_entity = get_parent().get_parent()
 
 @onready var animated_sprite_3D :AnimatedSprite3D = $AnimatedSprite3D
 @onready var selector_position = $SelectorPosition
@@ -34,16 +34,17 @@ func setup(body_part_data, position_index, render_priority_index):
 func level_stats_scalling_setup(new_local_life, new_local_defense, new_local_level):
 	if new_local_level:
 		body_part_is_main = true
-	local_life = new_local_life + parent_enemy.data["level"]
-	local_defense = new_local_defense + parent_enemy.data["level"]
-	base_local_life = new_local_life + parent_enemy.data["level"]
-	base_local_defense = new_local_defense + parent_enemy.data["level"]
+	local_life = new_local_life + origin_entity.data["level"]
+	local_defense = new_local_defense + origin_entity.data["level"]
+	base_local_life = new_local_life + origin_entity.data["level"]
+	base_local_defense = new_local_defense + origin_entity.data["level"]
 	liveBarNode.position = selector_position.position
+	
 	liveBarNode.setup(local_life, base_local_life)
-	if parent_enemy.main_body_part != self:
+	if origin_entity.main_body_part != self:
 		liveBarNode.energy_control.queue_free()
 		return
-	liveBarNode.setup_energy(parent_enemy.true_energy_capacity, parent_enemy.actual_energy_capacity)
+	liveBarNode.setup_energy(origin_entity.true_energy_capacity, origin_entity.actual_energy_capacity)
 
 func positions_and_collisions_setup(body_part_data, position_index, render_priority_index):
 	name = body_part_data.character.resource_name
@@ -68,7 +69,7 @@ func select_body_part():
 	if !check_if_can_foccuse():
 		return
 
-	parent_enemy.FIGHT_SCENE_PATH.selected_enemy(myself)
+	origin_entity.FIGHT_SCENE_PATH.selected_enemy(myself)
 	animated_sprite_3D.add_to_group("SELECTARROW")
 	animated_sprite_3D.material_override.set_shader_parameter("enable_outline", true)
 	animated_sprite_3D.material_override.set_shader_parameter("outline_color", Color("ffff00"))
@@ -85,35 +86,35 @@ func above_body_part_quit():
 	animated_sprite_3D.material_override.set_shader_parameter("enable_outline", false)
 
 func check_if_can_foccuse() -> bool:
-	if parent_enemy.FIGHT_SCENE_PATH.selected_target != null:
-		match parent_enemy.FIGHT_SCENE_PATH.target_enum:
-			parent_enemy.FIGHT_SCENE_PATH.selected_target.can_only_target_himself: 
+	if origin_entity.FIGHT_SCENE_PATH.selected_target != null:
+		match origin_entity.FIGHT_SCENE_PATH.target_enum:
+			origin_entity.FIGHT_SCENE_PATH.selected_target.can_only_target_himself: 
 				return false
-			parent_enemy.FIGHT_SCENE_PATH.selected_target.can_target_all_enemies:
+			origin_entity.FIGHT_SCENE_PATH.selected_target.can_target_all_enemies:
 				return false
-			parent_enemy.FIGHT_SCENE_PATH.selected_target.can_only_target_enemies:
-				if parent_enemy.data["type"] == "enemy":
-					if !parent_enemy.FIGHT_SCENE_PATH.focussed_entities.is_empty() :
-						for entity in parent_enemy.FIGHT_SCENE_PATH.focussed_entities:
+			origin_entity.FIGHT_SCENE_PATH.selected_target.can_only_target_enemies:
+				if origin_entity.data["type"] == "enemy":
+					if !origin_entity.FIGHT_SCENE_PATH.focussed_entities.is_empty() :
+						for entity in origin_entity.FIGHT_SCENE_PATH.focussed_entities:
 							if entity["origin_entity"].data["type"] == "enemy":
-								if entity["origin_entity"] == parent_enemy:
+								if entity["origin_entity"] == origin_entity:
 									return true
 								return false
 					return true
 				return false
-			parent_enemy.FIGHT_SCENE_PATH.selected_target.can_only_target_allies:
-				if parent_enemy.data["type"] == "player":
-					if !parent_enemy.FIGHT_SCENE_PATH.focussed_entities.is_empty() :
-						for entity in parent_enemy.FIGHT_SCENE_PATH.focussed_entities:
+			origin_entity.FIGHT_SCENE_PATH.selected_target.can_only_target_allies:
+				if origin_entity.data["type"] == "player":
+					if !origin_entity.FIGHT_SCENE_PATH.focussed_entities.is_empty() :
+						for entity in origin_entity.FIGHT_SCENE_PATH.focussed_entities:
 							if entity["origin_entity"].data["type"] == "player":
-								if entity["origin_entity"] == parent_enemy:
+								if entity["origin_entity"] == origin_entity:
 									return true
 								return false
 					return true
 				return false
-			parent_enemy.FIGHT_SCENE_PATH.selected_target.can_target_all_allies:
+			origin_entity.FIGHT_SCENE_PATH.selected_target.can_target_all_allies:
 				return false
-			parent_enemy.FIGHT_SCENE_PATH.selected_target.can_target_everybody:
+			origin_entity.FIGHT_SCENE_PATH.selected_target.can_target_everybody:
 				return false
 		return false
 	return false
@@ -135,20 +136,23 @@ func _on_area_3d_mouse_exited() -> void:
 
 #region calculate damage Region
 func get_damage(damage_type, damage_multiplier : float = 1.0, damage : float = 1.0,):
-	await calculate_damage(damage_type,damage_multiplier, damage)
-		##var resource = DialogueManager.create_resource_from_text("~ start \n " + data["name"] + ": hola,soy un "+ data["name"] +"!")
-		##DialogueManager.show_example_dialogue_balloon(resource, "start")
-		##FIGHT_SCENE_PATH.battle_paused = true
-		##await DialogueManager.dialogue_ended
-		##FIGHT_SCENE_PATH.battle_paused = false
-		##FIGHT_SCENE_PATH.turns()
+	if !origin_entity.defense_delay <= origin_entity.max_defense_delay:
+		await calculate_damage(damage_type,damage_multiplier, damage)
+			##var resource = DialogueManager.create_resource_from_text("~ start \n " + data["name"] + ": hola,soy un "+ data["name"] +"!")
+			##DialogueManager.show_example_dialogue_balloon(resource, "start")
+			##FIGHT_SCENE_PATH.battle_paused = true
+			##await DialogueManager.dialogue_ended
+			##FIGHT_SCENE_PATH.battle_paused = false
+			##FIGHT_SCENE_PATH.turns()
+	else:
+		point_score("chaos", "Bloqueado", )
 
 func use_item(effect):
+	print(effect)
 	local_life += effect
-
-	point_score("cure" ,str(effect))
+	check_if_body_part_is_down()
+	point_score("chaos" ,str(effect))
 	liveBarNode.update_life_bar(local_life, base_local_life)
-	parent_enemy.FIGHT_SCENE_PATH.turns()
 
 func calculate_damage(damage_type, damage_multiplier, brute_damage):
 	add_trauma(100)
@@ -161,21 +165,22 @@ func calculate_damage(damage_type, damage_multiplier, brute_damage):
 
 	local_life -= real_damage
 
-	if parent_enemy.main_body_part != self:
-		parent_enemy.main_body_part.put_true_damage(real_damage)
+	if origin_entity.main_body_part != self:
+		origin_entity.main_body_part.put_true_damage(real_damage)
 
-	if local_life <= 0:
-		visible = false
-		remove_from_group("EnemyBodyPart")
-		if body_part_is_main:
-			parent_enemy.character_down()
-			
-
+	check_if_body_part_is_down()
 	var message = str(real_damage)
 	point_score(damage_type, message)
 
 	print(self.name + " | "+ "A la parte: " +self.name +" le queda:  "+ str(local_life))
 	liveBarNode.update_life_bar(local_life, base_local_life)
+
+func check_if_body_part_is_down():
+	if local_life <= 0:
+		visible = false
+		remove_from_group("EnemyBodyPart")
+		if body_part_is_main:
+			origin_entity.character_down()
 
 func put_true_damage(real_damage):
 	local_life -= real_damage
@@ -183,7 +188,7 @@ func put_true_damage(real_damage):
 		visible = false
 		remove_from_group("EnemyBodyPart")
 		if body_part_is_main:
-			parent_enemy.character_down()
+			origin_entity.character_down()
 
 	var message = str(real_damage)
 
@@ -210,11 +215,11 @@ func _apply_shake() -> void:
 #endregion
 
 func get_marker_position(Type : String):
-	return parent_enemy.get_marker_position(Type)
+	return origin_entity.get_marker_position(Type)
 
 func point_score(damage_type, message : String):
 	var scene = MESSAGE_SCENE.instantiate()
-	parent_enemy.add_child(scene)
+	origin_entity.add_child(scene)
 	scene.position += Vector3(0, 0.3, 0.1)
 	match damage_type:
 		"neutral":

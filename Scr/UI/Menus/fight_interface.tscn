@@ -1,11 +1,48 @@
 [gd_scene format=3 uid="uid://dqaunpqmj8bdx"]
 
 [ext_resource type="Script" uid="uid://c701pvoy5rta5" path="res://Scr/UI/Menus/fight_interface.gd" id="1_p3ft0"]
-[ext_resource type="Texture2D" uid="uid://blyhjvyldkt51" path="res://Assets/Art/2DSprites/Icons/MovementButton.png" id="2_jalyv"]
-[ext_resource type="Texture2D" uid="uid://b50f450e4d1t0" path="res://Assets/Art/2DSprites/Icons/ObjectsButton.png" id="4_lpacg"]
-[ext_resource type="Texture2D" uid="uid://dyvsc3akhfh2m" path="res://Assets/Art/2DSprites/Icons/ScapeButton.png" id="6_4vqmu"]
-[ext_resource type="Texture2D" uid="uid://d2413u17xvhip" path="res://Assets/Art/2DSprites/Icons/SpecialMovementButton.png" id="6_igu7g"]
+[ext_resource type="Script" uid="uid://dmmvynklhh8f0" path="res://Resources/FightResources/MovementsScripts/BodyParts.gd" id="2_4vqmu"]
+[ext_resource type="Texture2D" uid="uid://blyhjvyldkt51" path="res://assets/Art/2DSprites/Icons/MovementButton.png" id="2_jalyv"]
+[ext_resource type="Script" uid="uid://c0gecm4ujy755" path="res://Resources/FightResources/MovementsScripts/FightMovements.gd" id="3_igu7g"]
+[ext_resource type="Script" uid="uid://bw3watrbs53ld" path="res://Resources/FightResources/CharacterResources/FightResourceScript.gd" id="4_0mnh8"]
+[ext_resource type="Texture2D" uid="uid://45hjv2nijcw2" path="res://assets/Art/2DSprites/Icons/Potion1.png" id="4_k502p"]
+[ext_resource type="Texture2D" uid="uid://b50f450e4d1t0" path="res://assets/Art/2DSprites/Icons/ObjectsButton.png" id="4_lpacg"]
+[ext_resource type="Texture2D" uid="uid://cvjdl1vw32xd" path="res://assets/Art/2DSprites/Icons/Potion2.png" id="6_3ijgl"]
+[ext_resource type="Texture2D" uid="uid://dyvsc3akhfh2m" path="res://assets/Art/2DSprites/Icons/ScapeButton.png" id="6_4vqmu"]
+[ext_resource type="Script" uid="uid://cd0djrpc46sdi" path="res://Resources/FightResources/MovementsScripts/ItemMovements.gd" id="6_28uas"]
+[ext_resource type="Texture2D" uid="uid://d2413u17xvhip" path="res://assets/Art/2DSprites/Icons/SpecialMovementButton.png" id="6_igu7g"]
 [ext_resource type="PackedScene" uid="uid://djkvge2ugd6vm" path="res://Scr/UI/Components/type_attack_button.tscn" id="6_y04qv"]
+[ext_resource type="Texture2D" uid="uid://cwi8ha6ua3ra5" path="res://assets/Art/2DSprites/Icons/Potion4.png" id="7_n21qn"]
+[ext_resource type="Texture2D" uid="uid://iywa3qdn7wf6" path="res://assets/Art/2DSprites/Icons/Potion3.png" id="8_bul61"]
+
+[sub_resource type="Resource" id="Resource_k502p"]
+resource_name = "POC. BASICA"
+script = ExtResource("6_28uas")
+empty_icon = ExtResource("6_3ijgl")
+effect = 3.0
+avaliable = 3.0
+liquid_color = Color(0.6784314, 0.14117648, 0.16078432, 1)
+attack_target = 4
+attack_effect = 4
+movement_icon = ExtResource("4_k502p")
+metadata/_custom_type_script = "uid://cd0djrpc46sdi"
+
+[sub_resource type="Resource" id="Resource_28uas"]
+resource_name = "POC. DE MUERTE"
+script = ExtResource("6_28uas")
+empty_icon = ExtResource("7_n21qn")
+effect = -999.0
+avaliable = 10.0
+liquid_color = Color(0.7019608, 0.7254902, 0.81960785, 1)
+attack_target = 1
+attack_effect = 2
+movement_icon = ExtResource("8_bul61")
+metadata/_custom_type_script = "uid://cd0djrpc46sdi"
+
+[sub_resource type="Resource" id="Resource_y04qv"]
+script = ExtResource("4_0mnh8")
+SpecialActions = Array[ExtResource("3_igu7g")]([SubResource("Resource_k502p"), SubResource("Resource_28uas")])
+metadata/_custom_type_script = "uid://bw3watrbs53ld"
 
 [node name="FightInterface" type="Control" unique_id=1762687643]
 layout_mode = 3
@@ -15,86 +52,104 @@ offset_right = 0.45599365
 offset_bottom = -0.2960205
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_p3ft0")
+FightResourceStats = SubResource("Resource_y04qv")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=549159222]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 85.0
+offset_right = 571.0
+offset_bottom = 341.0
+color = Color(0.40018785, 0.40018785, 0.40018785, 0.44000003)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1754724638]
 layout_mode = 0
+offset_top = 4.0
 offset_right = 573.0
-offset_bottom = 326.0
-color = Color(0.5764706, 0.5764706, 0.5764706, 0.69411767)
+offset_bottom = 77.0
+mouse_filter = 1
+color = Color(0.5449209, 0.5449209, 0.5449209, 0.58500004)
 
-[node name="Line2D" type="Line2D" parent="." unique_id=67824826]
-position = Vector2(0, 3)
-points = PackedVector2Array(0, 66, 573, 66)
-default_color = Color(0, 0, 0, 1)
+[node name="Line2D2" type="Line2D" parent="." unique_id=333108434]
+points = PackedVector2Array(2, 343, 2, 2, 573, 2, 573, 343)
+closed = true
+width = 4.0
+default_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
 
 [node name="MenuControl" type="Control" parent="." unique_id=1908242566]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 1
 
 [node name="MovementButton" type="TextureButton" parent="MenuControl" unique_id=820322331]
 layout_mode = 0
-offset_left = 56.0
-offset_top = 24.0
-offset_right = 88.0
-offset_bottom = 40.0
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 96.0
+offset_bottom = 48.0
 scale = Vector2(4, 4)
 pivot_offset = Vector2(16, 8)
 texture_normal = ExtResource("2_jalyv")
 
 [node name="ObjectsButton" type="TextureButton" parent="MenuControl" unique_id=191090776]
 layout_mode = 0
-offset_left = 196.0
-offset_top = 24.0
-offset_right = 228.0
-offset_bottom = 40.0
+offset_left = 208.0
+offset_top = 32.0
+offset_right = 240.0
+offset_bottom = 48.0
 scale = Vector2(4, 4)
 pivot_offset = Vector2(16, 8)
 texture_normal = ExtResource("4_lpacg")
 
 [node name="SpecialMovementButton" type="TextureButton" parent="MenuControl" unique_id=272791096]
 layout_mode = 0
-offset_left = 336.0
-offset_top = 24.0
-offset_right = 368.0
-offset_bottom = 40.0
+offset_left = 352.0
+offset_top = 32.0
+offset_right = 384.0
+offset_bottom = 48.0
 scale = Vector2(4, 4)
 pivot_offset = Vector2(16, 8)
 texture_normal = ExtResource("6_igu7g")
 
 [node name="ScapeButton" type="TextureButton" parent="MenuControl" unique_id=1567571947]
 layout_mode = 0
-offset_left = 512.0
-offset_top = 24.0
-offset_right = 528.0
-offset_bottom = 40.0
+offset_left = 519.0
+offset_top = 33.0
+offset_right = 535.0
+offset_bottom = 49.0
 scale = Vector2(4, 4)
 pivot_offset = Vector2(7.9375, 8.0625)
 texture_normal = ExtResource("6_4vqmu")
 
 [node name="MovementTypeControl" type="Control" parent="." unique_id=555783579]
 anchors_preset = 0
-offset_top = 74.0
+offset_top = 85.0
 offset_right = 573.0
-offset_bottom = 325.0
+offset_bottom = 336.0
+mouse_filter = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MovementTypeControl" unique_id=312829059]
+physics_interpolation_mode = 0
 layout_mode = 0
+offset_left = 4.0
 offset_right = 571.0
-offset_bottom = 255.0
-theme_override_colors/scroll_hint_vertical_color = Color(1, 0, 0, 1)
+offset_bottom = 256.0
+theme_override_colors/scroll_hint_vertical_color = Color(0, 1, 0.44912958, 1)
 theme_override_constants/scrollbar_v_separation = 1
 follow_focus = true
 draw_focus_border = true
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
 scroll_hint_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MovementTypeControl/ScrollContainer" unique_id=1818920294]
-custom_minimum_size = Vector2(550, 229)
+custom_minimum_size = Vector2(550, 240)
 propagate_maximum_size = false
-clip_contents = true
 layout_mode = 2
-offset_transform_position = Vector2(0, 10)
+offset_transform_enabled = true
 accessibility_region = true
 
 [node name="Control" parent="MovementTypeControl/ScrollContainer/VBoxContainer" unique_id=1891142755 instance=ExtResource("6_y04qv")]
@@ -108,6 +163,11 @@ layout_mode = 2
 
 [node name="Control4" parent="MovementTypeControl/ScrollContainer/VBoxContainer" unique_id=687451918 instance=ExtResource("6_y04qv")]
 layout_mode = 2
+
+[node name="Line2D" type="Line2D" parent="." unique_id=253549745]
+points = PackedVector2Array(4, 81, 573, 81)
+width = 8.0
+default_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
 
 [connection signal="button_down" from="MenuControl/MovementButton" to="." method="_on_movement_button_button_down"]
 [connection signal="button_down" from="MenuControl/ObjectsButton" to="." method="_on_objects_button_button_down"]

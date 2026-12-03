@@ -2,18 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bj1umecnjc3ii" path="res://Scr/Combat/Movements/earth_attack.gd" id="1_ll2e7"]
 [ext_resource type="PackedScene" uid="uid://dbd84m5qmb3tq" path="res://Scr/Combat/Movements/Rocks.tscn" id="2_3eg1h"]
-[ext_resource type="Texture2D" uid="uid://bhyilwtpo3irs" path="res://assets/Art/2DSprites/ballon.png" id="2_5pr01"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3eg1h"]
-albedo_texture = ExtResource("2_5pr01")
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_nb4d6"]
-size = Vector2(1, 0.3)
+[ext_resource type="Texture2D" uid="uid://butb7wmuwagh6" path="res://assets/Art/2DSprites/Icons/arrow.png" id="4_3eg1h"]
 
 [node name="EarthAttack" type="Node3D" unique_id=461099896]
 script = ExtResource("1_ll2e7")
 Speed = 3.0
-rocks = ExtResource("2_3eg1h")
+invokable_obj = ExtResource("2_3eg1h")
 
 [node name="Movement" type="Node3D" parent="." unique_id=1058863198]
 
@@ -28,8 +22,13 @@ debug_shape_thickness = 5
 [node name="Marker3D" type="Marker3D" parent="Movement" unique_id=477966558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9868326, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Movement" unique_id=2068624851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54515004, 0, 0)
-material_override = SubResource("StandardMaterial3D_3eg1h")
-mesh = SubResource("PlaneMesh_nb4d6")
-skeleton = NodePath("../..")
+[node name="Sprite3D" type="Sprite3D" parent="Movement" unique_id=83750773]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.5218687, 0.016299754, 0)
+texture_filter = 0
+texture = ExtResource("4_3eg1h")
+
+[node name="Timer" type="Timer" parent="." unique_id=2083260809]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

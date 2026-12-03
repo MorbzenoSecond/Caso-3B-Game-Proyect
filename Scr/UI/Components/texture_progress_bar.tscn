@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://d2beht5fs0n7d"]
+
+[ext_resource type="Texture2D" uid="uid://btj7dx6hd8cqp" path="res://assets/Art/2DSprites/Icons/Ui_mouse_follower_front.png" id="1_57l2e"]
+[ext_resource type="Texture2D" uid="uid://x7osxvrp04gt" path="res://assets/Art/2DSprites/Icons/Ui_mouse_follower_background.png" id="2_ma1ps"]
+[ext_resource type="Script" uid="uid://bx2rmjpatr2fb" path="res://Scr/UI/Components/texture_progress_bar.gd" id="3_ma1ps"]
+[ext_resource type="Texture2D" uid="uid://bsqmg0hcmf0i8" path="res://assets/Art/2DSprites/Icons/letters.png" id="4_p31x2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r36ue"]
+atlas = ExtResource("4_p31x2")
+region = Rect2(0, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bycs"]
+atlas = ExtResource("4_p31x2")
+region = Rect2(15, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdlvw"]
+atlas = ExtResource("4_p31x2")
+region = Rect2(10, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdvs1"]
+atlas = ExtResource("4_p31x2")
+region = Rect2(5, 0, 5, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i6omh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r36ue")
+}],
+"loop": 0,
+"name": &"A",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bycs")
+}],
+"loop": 0,
+"name": &"D",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdlvw")
+}],
+"loop": 0,
+"name": &"S",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdvs1")
+}],
+"loop": 0,
+"name": &"W",
+"speed": 5.0
+}]
+
+[node name="TextureProgressBar" type="TextureProgressBar" unique_id=237382768]
+offset_left = -33.0
+offset_top = -33.0
+offset_right = -1.0
+offset_bottom = -1.0
+offset_transform_enabled = true
+value = 95.0
+fill_mode = 3
+radial_initial_angle = 39.8
+nine_patch_stretch = true
+texture_under = ExtResource("1_57l2e")
+texture_over = ExtResource("2_ma1ps")
+texture_progress = ExtResource("1_57l2e")
+tint_progress = Color(1, 0, 0.069077015, 1)
+script = ExtResource("3_ma1ps")
+
+[node name="Letter" type="AnimatedSprite2D" parent="." unique_id=248235504]
+position = Vector2(8.999999, 9.000001)
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_i6omh")
+animation = &"W"

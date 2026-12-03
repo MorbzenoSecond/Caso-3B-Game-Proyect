@@ -12,3 +12,7 @@ class_name FightMovementsResource
 
 @export_group("base_stats")
 @export var BodyParts : Array[BodyPart]
+
+@export_group("Inputs (temporal)")
+@export var input : String = ""
+@export var input_color : Color = Color(1.0, 1.0, 1.0, 1.0)

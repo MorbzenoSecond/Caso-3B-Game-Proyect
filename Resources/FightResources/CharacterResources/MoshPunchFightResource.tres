@@ -20,6 +20,7 @@ metadata/_custom_type_script = "uid://dmmvynklhh8f0"
 [sub_resource type="Resource" id="Resource_m8d2d"]
 resource_name = "UltraPunch"
 script = ExtResource("5_4w7ux")
+energy_consumtion = 0.0
 metadata/_custom_type_script = "uid://dt6qeewy4r4u1"
 
 [resource]
@@ -29,4 +30,6 @@ actions_positions = Vector3(0, -0.13, 0)
 base_speed = 20.0
 base_damage = 3.0
 BodyParts = Array[ExtResource("1_m8d2d")]([SubResource("Resource_lnqsh")])
+input = "S"
+input_color = Color(0.7058824, 0.1254902, 0.16470589, 1)
 metadata/_custom_type_script = "uid://bw3watrbs53ld"

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvm8wnpmyeos5"]
+
+[ext_resource type="Script" uid="uid://cx46aunu0gt7h" path="res://Scr/Combat/movement_components/item_invoker.gd" id="1_a7myv"]
+
+[node name="ItemInvoker" type="Node3D" unique_id=2077111857]
+script = ExtResource("1_a7myv")

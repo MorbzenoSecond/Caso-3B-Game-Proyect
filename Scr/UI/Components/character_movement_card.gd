@@ -16,7 +16,7 @@ func setup(characters: Array = [], movement_name : String = "<no name attack>", 
 	for character in characters:
 		var new_animated_sprite_2d = AnimatedSprite2D.new()
 		
-		if character.parent_enemy.data["type"] == "player":
+		if character.origin_entity.data["type"] == "player":
 			allies.add_child(new_animated_sprite_2d)
 			new_animated_sprite_2d.position.x += character_to_hit
 			character_to_hit -= 6

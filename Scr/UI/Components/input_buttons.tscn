@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://d2jh1nd5us2q8"]
+
+[ext_resource type="Script" uid="uid://df0oenb73jnes" path="res://Scr/UI/Components/Input_buttons.gd" id="1_8dk8t"]
+[ext_resource type="Texture2D" uid="uid://cou8o8yfs3haf" path="res://assets/Art/2DSprites/Icons/Buttons.png" id="2_d8exy"]
+[ext_resource type="Texture2D" uid="uid://bsqmg0hcmf0i8" path="res://assets/Art/2DSprites/Icons/letters.png" id="3_lj4ei"]
+[ext_resource type="Texture2D" uid="uid://dbylwl7wjciq1" path="res://assets/Art/2DSprites/Icons/Actions.png" id="4_uu6h2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r36ue"]
+atlas = ExtResource("3_lj4ei")
+region = Rect2(0, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bycs"]
+atlas = ExtResource("3_lj4ei")
+region = Rect2(15, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdlvw"]
+atlas = ExtResource("3_lj4ei")
+region = Rect2(10, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdvs1"]
+atlas = ExtResource("3_lj4ei")
+region = Rect2(5, 0, 5, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nb4d6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r36ue")
+}],
+"loop": 0,
+"name": &"A",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bycs")
+}],
+"loop": 0,
+"name": &"D",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdlvw")
+}],
+"loop": 0,
+"name": &"S",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdvs1")
+}],
+"loop": 0,
+"name": &"W",
+"speed": 5.0
+}]
+
+[node name="InputButtons" type="Control" unique_id=2079580329]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_8dk8t")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1100397514]
+scale = Vector2(6, 6)
+
+[node name="front" type="Sprite2D" parent="Node2D" unique_id=588051596]
+position = Vector2(10.000002, 10.666667)
+texture = ExtResource("2_d8exy")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="background" type="Sprite2D" parent="Node2D" unique_id=1979105957]
+position = Vector2(10.000001, 10.666664)
+texture = ExtResource("2_d8exy")
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 16)
+
+[node name="Node2D" type="Node2D" parent="Node2D" unique_id=793046370]
+scale = Vector2(0.16666667, 0.16666667)
+
+[node name="Letter" type="AnimatedSprite2D" parent="Node2D/Node2D" unique_id=1414950144]
+position = Vector2(81, 55.000008)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_nb4d6")
+animation = &"W"
+
+[node name="actionTypeIcon" type="Sprite2D" parent="Node2D/Node2D" unique_id=444764792]
+position = Vector2(39, 46)
+scale = Vector2(6, 6)
+texture = ExtResource("4_uu6h2")
+region_enabled = true
+region_rect = Rect2(0, 0, 7, 10)

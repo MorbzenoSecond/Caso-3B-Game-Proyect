@@ -7,14 +7,15 @@
 [ext_resource type="PackedScene" uid="uid://bll14li66rh20" path="res://Scr/Entities/Projectiles/shoot.tscn" id="5_dqk4t"]
 [ext_resource type="PackedScene" uid="uid://cqeyj8ghalk2v" path="res://Scr/Entities/Projectiles/SpecialEffects/visual_effect_purple.tscn" id="6_2j360"]
 [ext_resource type="Script" uid="uid://cwsj3y0oxnuja" path="res://Resources/FightResources/MovementsScripts/ShootMovementScript.gd" id="7_hr0ir"]
-[ext_resource type="Texture2D" uid="uid://de2i8hi4dyqoy" path="res://Assets/Art/2DSprites/Icons/icons2.png" id="7_syjog"]
+[ext_resource type="Texture2D" uid="uid://de2i8hi4dyqoy" path="res://assets/Art/2DSprites/Icons/icons2.png" id="7_syjog"]
 [ext_resource type="Script" uid="uid://dt6qeewy4r4u1" path="res://Resources/FightResources/MovementsScripts/DirectPunchMovementScript.gd" id="8_xfohr"]
-[ext_resource type="Texture2D" uid="uid://1rm405y15bgp" path="res://Assets/Art/2DSprites/Icons/icons4.png" id="9_3iyxk"]
+[ext_resource type="Texture2D" uid="uid://1rm405y15bgp" path="res://assets/Art/2DSprites/Icons/icons4.png" id="9_3iyxk"]
 [ext_resource type="Script" uid="uid://b1b2346p0gbef" path="res://Resources/FightResources/MovementsScripts/HeavyJumpFightMovement.gd" id="9_fbylq"]
 [ext_resource type="Script" uid="uid://bw3watrbs53ld" path="res://Resources/FightResources/CharacterResources/FightResourceScript.gd" id="9_kbq7i"]
 [ext_resource type="Script" uid="uid://bvw1ojd7mi68w" path="res://Resources/FightResources/MovementsScripts/ShieldMovement.gd" id="10_0sqlw"]
-[ext_resource type="Texture2D" uid="uid://5nfc4qdqc3fv" path="res://Assets/Art/2DSprites/Icons/icons1.png" id="11_5fjkm"]
-[ext_resource type="Texture2D" uid="uid://cv8chqhnqks3i" path="res://Assets/Art/2DSprites/Icons/icons3.png" id="13_hs8y5"]
+[ext_resource type="Texture2D" uid="uid://5nfc4qdqc3fv" path="res://assets/Art/2DSprites/Icons/icons1.png" id="11_5fjkm"]
+[ext_resource type="Texture2D" uid="uid://cv8chqhnqks3i" path="res://assets/Art/2DSprites/Icons/icons3.png" id="13_hs8y5"]
+[ext_resource type="Script" uid="uid://bog35ppgl7s3q" path="res://Resources/FightResources/MovementsScripts/BasicGroundAttackMovement.gd" id="15_3iyxk"]
 
 [sub_resource type="Resource" id="Resource_pn0ah"]
 script = ExtResource("1_myptc")
@@ -36,6 +37,7 @@ damage_multiplicator = 3.0
 energy_consumtion = 5.0
 attack_effect = 2
 movement_icon = ExtResource("7_syjog")
+movement_uses_mouse_follower = true
 metadata/_custom_type_script = "uid://cwsj3y0oxnuja"
 
 [sub_resource type="Resource" id="Resource_m8d2d"]
@@ -64,13 +66,20 @@ attack_target = 2
 movement_icon = ExtResource("13_hs8y5")
 metadata/_custom_type_script = "uid://bvw1ojd7mi68w"
 
+[sub_resource type="Resource" id="Resource_ppxr5"]
+resource_name = "Terremoto"
+script = ExtResource("15_3iyxk")
+metadata/_custom_type_script = "uid://bog35ppgl7s3q"
+
 [resource]
 script = ExtResource("9_kbq7i")
-SpecialActions = Array[ExtResource("4_5cjme")]([SubResource("Resource_ci18a"), SubResource("Resource_m8d2d"), SubResource("Resource_rlu7g"), SubResource("Resource_5jks7")])
+SpecialActions = Array[ExtResource("4_5cjme")]([SubResource("Resource_ci18a"), SubResource("Resource_m8d2d"), SubResource("Resource_rlu7g"), SubResource("Resource_5jks7"), SubResource("Resource_ppxr5")])
 actions_positions = Vector3(0, 0.4, 0)
 base_speed = 25.0
 base_energy = 30.0
 base_natural_recuperation = 3.0
 base_damage = 4.0
 BodyParts = Array[ExtResource("1_myptc")]([SubResource("Resource_pn0ah")])
+input = "W"
+input_color = Color(0.15686275, 0.36078432, 0.76862746, 1)
 metadata/_custom_type_script = "uid://bw3watrbs53ld"

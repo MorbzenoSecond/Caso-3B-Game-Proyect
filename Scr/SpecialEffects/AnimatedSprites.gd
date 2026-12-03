@@ -33,4 +33,4 @@ func set_collision_size():
 	if sprite_frames.get_frame_texture("Idle", 0).get_size() == Vector2(128,128):
 		position.y += 0.42
 	if sprite_frames.get_frame_texture("Idle", 0).get_size() == Vector2(64,64):
-		position.y += 0.096
+		position.y += 0.133

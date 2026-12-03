@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://cqeyj8ghalk2v"]
 
-[ext_resource type="Texture2D" uid="uid://bcpwv0rgpm584" path="res://Resources/ShaderResources/Captura de pantalla 2026-06-18 143335.png" id="1_fscfm"]
+[ext_resource type="Texture2D" uid="uid://bhcry4w3e65lx" path="res://assets/Art/2DSprites/Icons/background_map.png" id="1_lupsv"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvfi4"]
-shading_mode = 0
-albedo_texture = ExtResource("1_fscfm")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_28vkp"]
+load_path = "res://.godot/imported/Captura de pantalla 2026-06-18 143335.png-41b8fe9cd5d4aeb02297c6930767740f.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lupsv"]
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("CompressedTexture2D_28vkp")
+emission_enabled = true
+emission = Color(0, 1.6326333, 2.0219388, 1)
+emission_energy_multiplier = 0.5
+emission_on_uv2 = true
 
 [sub_resource type="Curve" id="Curve_qdqv2"]
 _data = [Vector2(0, 0.776184), 0.0, 0.0, 0, 0, Vector2(0.70979, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -6.52131, 0.0, 0, 0]
@@ -17,17 +24,56 @@ curve = SubResource("Curve_qdqv2")
 emission_shape_scale = Vector3(0.1, 0.1, 0.1)
 emission_shape = 1
 emission_sphere_radius = 1.0
+angle_min = -179.99998
+angle_max = 180.00002
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, 180, 180)
+rotation_3d_max = Vector3(0, 0, 0)
+initial_velocity_min = -2.0
+initial_velocity_max = 2.0
 gravity = Vector3(0, -0.1, 0)
-scale_min = 0.5
+scale_min = 3.0
+scale_max = 4.0
 scale_curve = SubResource("CurveTexture_q0eea")
 turbulence_influence_min = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_2hghj"]
 size = Vector3(0.03, 0.03, 0.03)
 
-[node name="VisualEffectPurple" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7eu8"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.20442814, 0.6739067, 1)
+albedo_texture = SubResource("CompressedTexture2D_28vkp")
+emission_enabled = true
+emission = Color(0, 1.1214268, 2.022, 1)
+emission_on_uv2 = true
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lupsv"]
+emission_shape_scale = Vector3(0.1, 0.1, 0.1)
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -179.99998
+angle_max = 180.00002
+use_rotation_3d = true
+rotation_3d_min = Vector3(-180, 180, 180)
+rotation_3d_max = Vector3(0, 0, 0)
+gravity = Vector3(0, -0.1, 0)
+scale_min = 0.29999998
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_q0eea")
+turbulence_influence_min = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0md0t"]
+albedo_texture = ExtResource("1_lupsv")
+emission_enabled = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_r7eu8"]
+material = SubResource("StandardMaterial3D_0md0t")
+size = 0.01
+
+[node name="VisualEffectPurple" type="Node3D" unique_id=1344514076]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=734408107]
 light_color = Color(0.588235, 0.0117647, 1, 1)
 light_energy = 0.2
 shadow_enabled = true
@@ -36,15 +82,29 @@ shadow_reverse_cull_face = true
 shadow_blur = 0.0
 omni_range = 0.7047
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
-material_override = SubResource("StandardMaterial3D_xvfi4")
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1314973460]
+material_override = SubResource("StandardMaterial3D_lupsv")
 amount = 15
-lifetime = 0.25
-preprocess = 0.25
+lifetime = 0.1
+trail_lifetime = 4.64
 process_material = SubResource("ParticleProcessMaterial_hj07l")
 draw_pass_1 = SubResource("BoxMesh_2hghj")
 
-[node name="Timer" type="Timer" parent="GPUParticles3D"]
+[node name="Timer" type="Timer" parent="GPUParticles3D" unique_id=554768984]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=522961096]
+material_override = SubResource("StandardMaterial3D_r7eu8")
+amount = 15
+lifetime = 0.3
+trail_enabled = true
+trail_lifetime = 4.64
+process_material = SubResource("ParticleProcessMaterial_lupsv")
+draw_pass_1 = SubResource("RibbonTrailMesh_r7eu8")
+
+[node name="Timer" type="Timer" parent="GPUParticles3D2" unique_id=1931346736]
 wait_time = 5.0
 one_shot = true
 autostart = true

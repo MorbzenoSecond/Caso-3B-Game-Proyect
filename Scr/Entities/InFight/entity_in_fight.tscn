@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7gqbwv4oolhh"]
 
 [ext_resource type="Script" uid="uid://bab72etoipkmn" path="res://Scr/Entities/InFight/entity_in_fight.gd" id="1_0a5y4"]
+[ext_resource type="Texture2D" uid="uid://bh4knwp5jnbue" path="res://assets/Art/2DSprites/Icons/shield.png" id="3_gfo7a"]
 [ext_resource type="AudioStream" uid="uid://bl1i8posrhbmp" path="res://assets/Sounds/Effects/tindeck_1.mp3" id="8_h3y8o"]
 
 [sub_resource type="Shader" id="Shader_y5th1"]
@@ -91,13 +92,14 @@ void fragment() {
 "
 
 [sub_resource type="Gradient" id="Gradient_so3t4"]
-offsets = PackedFloat32Array(0, 0.0294118, 1)
-colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+offsets = PackedFloat32Array(0, 0.058536585, 0.7853659, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0.6103896, 0.6103896, 0.6103896, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_p7w77"]
 gradient = SubResource("Gradient_so3t4")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s3a6u"]
 render_priority = 0
@@ -122,6 +124,45 @@ shader_parameter/billboard = false
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_h3y8o"]
 gradient = SubResource("Gradient_sb86v")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nv48o"]
+atlas = ExtResource("3_gfo7a")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbk16"]
+atlas = ExtResource("3_gfo7a")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05imy"]
+atlas = ExtResource("3_gfo7a")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nb4d6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nv48o")
+}],
+"loop": 1,
+"name": &"Green",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbk16")
+}],
+"loop": 1,
+"name": &"None",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05imy")
+}],
+"loop": 1,
+"name": &"Yellow",
+"speed": 5.0
+}]
 
 [node name="CharacterInFight" type="Node3D" unique_id=1755138081]
 script = ExtResource("1_0a5y4")
@@ -154,3 +195,9 @@ texture = SubResource("GradientTexture2D_h3y8o")
 stream = ExtResource("8_h3y8o")
 
 [node name="BodyParts" type="Node3D" parent="." unique_id=176206095]
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=254606793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27581668, 0.24070323, 0)
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_nb4d6")
+animation = &"Green"

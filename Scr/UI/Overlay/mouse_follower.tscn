@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://1xrd861hodo0"]
+
+[ext_resource type="Script" uid="uid://dn12gej33kfye" path="res://Scr/UI/Overlay/mouse_follower.gd" id="1_rx6dl"]
+
+[node name="MouseFollower" type="Control" unique_id=1440485105]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 1
+script = ExtResource("1_rx6dl")
+
+[node name="ProgressBars" type="Node2D" parent="." unique_id=728934]
+scale = Vector2(4, 4)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1941151914]
+points = PackedVector2Array(-26, 0, 26, 0)
+width = 3.0
+default_color = Color(0.7772606, 0, 0.025840001, 1)
+
+[node name="Line2D2" type="Line2D" parent="." unique_id=1434186201]
+points = PackedVector2Array(0, 26, 0, -26)
+width = 3.0
+default_color = Color(0.7772606, 0, 0.025840001, 1)

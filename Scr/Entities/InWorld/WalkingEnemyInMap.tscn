@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://fvqsyu1mfxi7"]
 
 [ext_resource type="Script" uid="uid://bk644qld6vvsi" path="res://Scr/Entities/InWorld/WalkingEnemyInMap.gd" id="1_2k8jx"]
-[ext_resource type="SpriteFrames" uid="uid://bqdfn5sk2byo7" path="res://Resources/SpriteFramesResources/MoshPunch.tres" id="3_2k8jx"]
 [ext_resource type="Shape3D" uid="uid://d1fhpek8h66yd" path="res://Resources/CollisionShapeSizes/ForWalkingCharacterInMapCollisions/ForBodyCollisions/48x48.tres" id="3_cjdqv"]
 [ext_resource type="Texture2D" uid="uid://ckqkbgt1wara7" path="res://assets/Art/2DSprites/Icons/Skull.png" id="3_hc5xv"]
 [ext_resource type="Resource" uid="uid://7nhjknp2ayb7" path="res://Resources/EnemiesInMap/MoshPunchResource.tres" id="3_ubb1b"]
 [ext_resource type="Script" uid="uid://xiscktksb6o4" path="res://Scr/SpecialEffects/AnimatedSprites.gd" id="4_kmquc"]
 [ext_resource type="AudioStream" uid="uid://bl1i8posrhbmp" path="res://assets/Sounds/Effects/tindeck_1.mp3" id="5_3ac0h"]
+[ext_resource type="SpriteFrames" uid="uid://p1lgq4lotnle" path="res://Resources/SpriteFramesResources/AggroShell.tres" id="5_hc5xv"]
 [ext_resource type="Shape3D" uid="uid://jsnmr0624ump" path="res://Resources/CollisionShapeSizes/ForWalkingCharacterInMapCollisions/ForAreaCollisions/48x48.tres" id="6_kmquc"]
 [ext_resource type="Script" uid="uid://srhxtk46w3b7" path="res://Scr/Core/State_Machine.gd" id="6_v1cm4"]
 [ext_resource type="Script" uid="uid://bx63c6h0u1nfc" path="res://Scr/Entities/InWorld/States/normal.gd" id="7_lqaal"]
@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://cyom2e2i57rtc" path="res://Scr/Entities/InWorld/States/search.gd" id="9_sc62i"]
 [ext_resource type="Script" uid="uid://8bl4etaxftke" path="res://Scr/Entities/InWorld/States/back.gd" id="10_isrwi"]
 
-[sub_resource type="Shader" id="Shader_2k8jx"]
+[sub_resource type="Shader" id="Shader_hc5xv"]
 code = "shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled;
 
@@ -105,21 +105,21 @@ void fragment() {
 offsets = PackedFloat32Array(0, 0.0294118, 1)
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ubb1b"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5if1p"]
 gradient = SubResource("Gradient_tihwb")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k4gvh"]
 render_priority = 0
-shader = SubResource("Shader_2k8jx")
+shader = SubResource("Shader_hc5xv")
 shader_parameter/primary_color = Color(0, 0, 0, 1)
 shader_parameter/secondary_color = Color(0, 0, 0, 1)
 shader_parameter/emission = 2.0
 shader_parameter/emission_mult = 1.0
 shader_parameter/alpha_as_factor = false
 shader_parameter/grow_factor = 0.88
-shader_parameter/flare_texture = SubResource("GradientTexture2D_ubb1b")
+shader_parameter/flare_texture = SubResource("GradientTexture2D_5if1p")
 shader_parameter/streaks_amount = 4.0
 shader_parameter/variance1_amplitude = 12.0
 shader_parameter/variance2_amplitude = 5.0
@@ -129,10 +129,10 @@ shader_parameter/proximity_fade = false
 shader_parameter/proximity_fade_distance = 1.0
 shader_parameter/billboard = false
 
-[sub_resource type="Gradient" id="Gradient_cjdqv"]
+[sub_resource type="Gradient" id="Gradient_3du55"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_pe3k2"]
-gradient = SubResource("Gradient_cjdqv")
+gradient = SubResource("Gradient_3du55")
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_y5th1"]
 custom_solver_bias = 0.321
@@ -182,9 +182,9 @@ texture = SubResource("GradientTexture2D_pe3k2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.087, -3.72529e-09)
 alpha_cut = 2
 texture_filter = 0
-sprite_frames = ExtResource("3_2k8jx")
+sprite_frames = ExtResource("5_hc5xv")
 animation = &"Idle"
-frame_progress = 0.64176214
+frame_progress = 0.11756662
 script = ExtResource("4_kmquc")
 time = 0.5
 

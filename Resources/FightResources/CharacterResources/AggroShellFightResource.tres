@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://dmmvynklhh8f0" path="res://Resources/FightResources/MovementsScripts/BodyParts.gd" id="1_frpb4"]
 [ext_resource type="Script" uid="uid://c0gecm4ujy755" path="res://Resources/FightResources/MovementsScripts/FightMovements.gd" id="1_vjqxw"]
 [ext_resource type="Shape3D" uid="uid://rm7gdaate1eh" path="res://Resources/CollisionShapeSizes/ForFightCollisions/48x48.tres" id="3_8isch"]
-[ext_resource type="Script" uid="uid://bvw1ojd7mi68w" path="res://Resources/FightResources/MovementsScripts/ShieldMovement.gd" id="5_7cf5j"]
+[ext_resource type="Texture2D" uid="uid://1rm405y15bgp" path="res://assets/Art/2DSprites/Icons/icons4.png" id="6_jmbna"]
+[ext_resource type="Script" uid="uid://bog35ppgl7s3q" path="res://Resources/FightResources/MovementsScripts/BasicGroundAttackMovement.gd" id="6_s688m"]
 [ext_resource type="SpriteFrames" uid="uid://p1lgq4lotnle" path="res://Resources/SpriteFramesResources/AggroShell.tres" id="6_vjqxw"]
 [ext_resource type="Script" uid="uid://bw3watrbs53ld" path="res://Resources/FightResources/CharacterResources/FightResourceScript.gd" id="7_70k86"]
 
@@ -17,19 +18,23 @@ shape3D = ExtResource("3_8isch")
 shape_position = Vector3(0, -0.06, 0)
 metadata/_custom_type_script = "uid://dmmvynklhh8f0"
 
-[sub_resource type="Resource" id="Resource_0sqlw"]
-resource_name = "SHIELD"
-script = ExtResource("5_7cf5j")
-attack_target = 2
-metadata/_custom_type_script = "uid://bvw1ojd7mi68w"
+[sub_resource type="Resource" id="Resource_mgctf"]
+resource_name = "Terremoto"
+script = ExtResource("6_s688m")
+damage_multiplicator = 2.0
+attack_target = 1
+movement_icon = ExtResource("6_jmbna")
+metadata/_custom_type_script = "uid://bog35ppgl7s3q"
 
 [resource]
 script = ExtResource("7_70k86")
-SpecialActions = Array[ExtResource("1_vjqxw")]([SubResource("Resource_0sqlw")])
+SpecialActions = Array[ExtResource("1_vjqxw")]([SubResource("Resource_mgctf")])
 actions_positions = Vector3(0, -0.13, 0)
-base_speed = 20.0
+base_speed = 30.0
 base_energy = 1.0
 base_natural_recuperation = 1.0
 base_damage = 3.0
 BodyParts = Array[ExtResource("1_frpb4")]([SubResource("Resource_74huw")])
+input = "A"
+input_color = Color(1, 0.38163894, 0.022188306, 1)
 metadata/_custom_type_script = "uid://bw3watrbs53ld"

@@ -13,6 +13,8 @@ const PARTY_MEMBER = preload("res://Scr/Entities/InWorld/walking_friend_in_map.t
 @onready var mini_map = $CanvasLayer/MiniMapControl
 @onready var bars_control = $CanvasLayer/BarsControl/AnimationPlayer
 
+
+var is_fight_active : bool = false
 var characters : Dictionary = {
 	"players": [],
 	"enemies": [],
@@ -73,14 +75,16 @@ func exit_event():
 
 #region Fight Manager Region
 func start_fight(enemy_data, scenary_fight_background, scenary_fight_music, enemy_node):
+	is_fight_active = true
 	for i in get_tree().get_nodes_in_group("PROYECTILE"):
 		i.queue_free()
 	music_selector(scenary_fight_music)
 	$AnimationPlayer.play("new_animation")
 	
 	_instanciate_fight(enemy_data, scenary_fight_background, enemy_node)
-	get_tree().paused = true
-
+	$WorldNode.process_mode = Node.PROCESS_MODE_PAUSABLE
+	$GameParty.process_mode = Node.PROCESS_MODE_PAUSABLE
+	
 func _instanciate_fight(enemy_data : Dictionary, _scenary_fight_background, enemies_nodes : Array):
 	var index = 1
 	for player in GameDataManager.data["Characters"]:
@@ -93,7 +97,7 @@ func _instanciate_fight(enemy_data : Dictionary, _scenary_fight_background, enem
 	
 	fight_node.get_child(0).charactersInBattleArray.merge(characters)
 	fight_node.get_child(0).enemies_origin_nodes = enemies_nodes
-	fight_node.get_child(0).global_position = MainCharacter.global_position
+	fight_node.get_child(0).global_position = MainCharacter.global_position + Vector3(0,10,0)
 	fight_node.get_child(0).setup()
 	pivote.reparent(fight_node.get_child(0))
 	camera.projection = 1
@@ -104,7 +108,10 @@ func _instanciate_fight(enemy_data : Dictionary, _scenary_fight_background, enem
 	camera.rotation.x = deg_to_rad(-15)
 
 func finish_fight():
-	get_tree().paused = false
+	print("se acaba pelea")
+	is_fight_active = false
+	$WorldNode.process_mode = Node.PROCESS_MODE_INHERIT
+	$GameParty.process_mode = Node.PROCESS_MODE_INHERIT
 	characters["players"].clear()
 	characters["enemies"].clear()
 	pivote.reparent(MainCharacter)

@@ -90,6 +90,7 @@ animation = &"Idle"
 script = ExtResource("4_shcei")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=351656627]
+process_mode = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1570847584]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, -0.35, 0.11)

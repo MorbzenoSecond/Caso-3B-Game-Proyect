@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://pxq54c0dh264" path="res://Scr/World/Elements/ChangeArea.tscn" id="11_jieit"]
 [ext_resource type="Resource" uid="uid://7nhjknp2ayb7" path="res://Resources/EnemiesInMap/MoshPunchResource.tres" id="11_w5wqd"]
 [ext_resource type="Shape3D" uid="uid://dxhuiair8w6nj" path="res://Resources/CollisionShapeSizes/ForChangeArea/2x1x1.tres" id="12_55qbt"]
-[ext_resource type="PackedScene" uid="uid://bd1jbnd1v6sy5" path="res://Scr/Combat/Movements/EarthAttack.tscn" id="12_ggaug"]
+[ext_resource type="Resource" uid="uid://bn1ckyab1qwlm" path="res://Resources/EnemiesInMap/ClampCoreResource.tres" id="12_ggaug"]
 [ext_resource type="Resource" uid="uid://ce7i2fsvitjrq" path="res://Resources/DialoguesResources/evento.dialogue" id="12_pvct3"]
 [ext_resource type="Texture2D" uid="uid://bx3d7yrmj5udn" path="res://assets/Art/2DSprites/Captura de pantalla 2026-07-21 211148.png" id="13_pvct3"]
 [ext_resource type="PackedScene" uid="uid://ivr4vt84x64s" path="res://Scr/World/Elements/EventArea.tscn" id="14_s720p"]
@@ -78,7 +78,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4404935, 0, -0.4337908)
 [node name="Enemies" type="Node3D" parent="." unique_id=76469914]
 
 [node name="Enemy" parent="Enemies" unique_id=1125951069 instance=ExtResource("2_g5fj8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.029937387, 0.57582, 2.1888142)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.741566, 0.57582, 1.9015167)
 stats = ExtResource("3_s720p")
 
 [node name="WalkingNPCInMap" parent="Enemies" unique_id=1795806094 instance=ExtResource("4_18l7l")]
@@ -97,7 +97,7 @@ omni_range = 1.328
 omni_attenuation = 3.415
 
 [node name="WalkingNPCInMap2" parent="Enemies" unique_id=1850506864 instance=ExtResource("4_18l7l")]
-transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -1.3614869, 0.5291062, 0.3673997)
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -2.078797, 0.5291062, 0.6167574)
 EventKey = "evento1"
 event_logic_script = ExtResource("7_qxsas")
 dialogues = Array[ExtResource("8_hckga")]([ExtResource("12_pvct3")])
@@ -106,9 +106,12 @@ stats = ExtResource("11_w5wqd")
 [node name="Marker3D" type="Marker3D" parent="Enemies/WalkingNPCInMap2" unique_id=1876165212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60043263, -0.100000024, 0.18136868)
 
-[node name="EarthAttack" parent="Enemies" unique_id=461099896 instance=ExtResource("12_ggaug")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3710546, 0.29596317, 2.027313)
-Speed = 1.0
+[node name="Enemy2" parent="Enemies" unique_id=673496269 instance=ExtResource("2_g5fj8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6245937, 0.5834504, 1.2872472)
+stats = ExtResource("12_ggaug")
+
+[node name="Enemy3" parent="Enemies" unique_id=369860761 instance=ExtResource("2_g5fj8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9977798, 0.5758198, 1.1330115)
 
 [node name="GridMaps" type="Node3D" parent="." unique_id=1574738020]
 
@@ -168,6 +171,7 @@ new_room = "Exterior2"
 ColisionShape = ExtResource("12_55qbt")
 
 [node name="EventArea" parent="ChangeAreas" unique_id=1491146626 node_paths=PackedStringArray("markers") instance=ExtResource("14_s720p")]
+process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.176019, 0.390827, 0.556358)
 event_logic_script = ExtResource("7_qxsas")
 dialogues = Array[ExtResource("8_hckga")]([ExtResource("20_hckga"), ExtResource("21_ggaug"), ExtResource("9_ggaug")])
@@ -175,6 +179,7 @@ markers = [NodePath("Markers/Marker3D"), NodePath("Markers/Marker3D2"), NodePath
 TriggerKey = "evento1"
 
 [node name="CollisionShape3D" parent="ChangeAreas/EventArea" index="0" unique_id=1826079237]
+process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0062695, 0, 1.1254086)
 
 [node name="Marker3D" parent="ChangeAreas/EventArea/Markers" parent_id_path=PackedInt32Array(1491146626, 308621907) index="0" unique_id=1045578098]
@@ -199,5 +204,10 @@ ColisionShape = ExtResource("21_hckga")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13754654, -0.3182106, 1.3924732)
 material_override = SubResource("StandardMaterial3D_bx8n8")
 mesh = SubResource("PlaneMesh_5h11f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1595725405]
+transform = Transform3D(0.9626918, -0.049313016, 0.26606923, 0, 0.98325497, 0.18223552, -0.27060047, -0.17543665, 0.9465714, -0.1652565, 0.31449604, 1.8919398)
+light_color = Color(0.6313726, 0.6313726, 0.7490196, 1)
+shadow_enabled = true
 
 [editable path="ChangeAreas/EventArea"]

@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://3u7qeexoci1h"]
 
-[ext_resource type="Texture2D" uid="uid://bncwcjw8ra730" path="res://Assets/Art/2DSprites/ravenous.png" id="1_uqify"]
+[ext_resource type="Texture2D" uid="uid://bncwcjw8ra730" path="res://assets/Art/2DSprites/ravenous.png" id="1_uqify"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uqify"]
 atlas = ExtResource("1_uqify")
