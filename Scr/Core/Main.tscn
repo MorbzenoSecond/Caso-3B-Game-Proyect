@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://bh38ky3nosg1n"]
 
 [ext_resource type="Script" uid="uid://ngsy3j5wnxdx" path="res://Scr/Core/main.gd" id="1_g4gp3"]
-[ext_resource type="PackedScene" uid="uid://bvs4i5thex2gf" path="res://Scr/Entities/InWorld/WalkingPlayerInMap.tscn" id="2_5jks7"]
-[ext_resource type="AudioStream" uid="uid://bqq3fry046c2" path="res://assets/Sounds/Music/fight_theme.wav" id="2_yfnky"]
+[ext_resource type="AudioStream" uid="uid://wb2yd4dcx5v8" path="res://assets/Sounds/Music/IA_The_Red_King’s_Trench.mp3" id="2_263nr"]
 [ext_resource type="Environment" uid="uid://dtk38670brqxw" path="res://Resources/SkyMaterial/ExteriorSkyMaterial.tres" id="3_qvhdm"]
 [ext_resource type="Script" uid="uid://bybq0lrbwmyit" path="res://Scr/Core/pivote.gd" id="3_yfnky"]
 [ext_resource type="Script" uid="uid://di13krw3aiy81" path="res://Scr/Core/CameraControl.gd" id="4_nxd7e"]
 [ext_resource type="Script" uid="uid://dnvgkm2u33mbv" path="res://Scr/Core/EventRunner.gd" id="8_dmanu"]
-[ext_resource type="Shader" uid="uid://06d4oyvcvoxu" path="res://Resources/ShaderResources/post.gdshader" id="8_qvhdm"]
-[ext_resource type="Texture2D" uid="uid://cwxru8cmum51r" path="res://assets/Art/2DSprites/godot lol.png" id="10_rkan4"]
 [ext_resource type="PackedScene" uid="uid://drm20f5d6s4fm" path="res://Scr/UI/Menus/mini_map_control.tscn" id="11_qcksj"]
 [ext_resource type="PackedScene" uid="uid://c70l7sb5np6ux" path="res://Scr/UI/Menus/bars_control.tscn" id="12_dy0cy"]
+[ext_resource type="Script" uid="uid://ccvldu48ueavy" path="res://Scr/UI/Menus/main_menu.gd" id="12_oagap"]
+[ext_resource type="Texture2D" uid="uid://brx45tb8d8d3d" path="res://assets/Art/2DSprites/Bass_spritesheet.png" id="13_0u2tl"]
+[ext_resource type="Texture2D" uid="uid://cqgrcvfit3g4e" path="res://assets/Art/2DSprites/SpriteSheets/menuTest-sheet.png" id="14_263nr"]
+[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://assets/Art/2DSprites/Cangrejos.png" id="14_gxry3"]
+[ext_resource type="Texture2D" uid="uid://b86bu8d84h12w" path="res://assets/Art/2DSprites/SpriteSheets/Entities/Player.png" id="15_qgd05"]
+[ext_resource type="Texture2D" uid="uid://cgpvx5yx25n72" path="res://assets/Art/2DSprites/SpriteSheets/Entities/Knight.png" id="16_8gn51"]
 
 [sub_resource type="Animation" id="Animation_lquwl"]
 length = 0.001
@@ -72,14 +75,136 @@ _data = {
 &"new_animation": SubResource("Animation_1bvp3")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8raax"]
-render_priority = 0
-shader = ExtResource("8_qvhdm")
+[sub_resource type="Shader" id="Shader_vl382"]
+code = "shader_type canvas_item;
 
-[sub_resource type="QuadMesh" id="QuadMesh_5h11f"]
-material = SubResource("ShaderMaterial_8raax")
-flip_faces = true
-size = Vector2(2, 2)
+// License: CC0
+// Author: Ultipuk, https://ultipuk.xyz
+// Link: https://godotshaders.com/shader/desaturated-and-darkened-texture-progress
+
+#define USE_TERMINATOR
+ //#define USE_UV_BASED_TERMINATOR_SIZE
+ //#define USE_SAMPLER_TEXTURE
+
+/** Use this from the editor for interpolation. */
+uniform float progress: hint_range(-1.0, 1.0) = 0.5;
+uniform float progress2: hint_range(-1.0, 1.0) = 0.5;
+#ifdef USE_SAMPLER_TEXTURE
+/** Just a texture. */
+uniform sampler2D albedo_texture : source_color;
+#endif
+
+#ifdef USE_TERMINATOR
+group_uniforms terminator;
+/** Terminator color. */
+uniform vec4 terminator_color: source_color = vec4(1.0);
+	#ifdef USE_UV_BASED_TERMINATOR_SIZE
+	/** Terminator size in UV coords. */
+	uniform float terminator_size: hint_range(0.0, 1.0) = 0.012;
+	#else
+	/** Terminator size in pixels. */
+	uniform float terminator_size_px: hint_range(0.0, 64.0, 1.0) = 4.0;
+	#endif
+#endif
+
+void fragment() {
+	#ifdef USE_SAMPLER_TEXTURE
+	vec4 color = texture(albedo_texture, UV);
+	#else
+	vec4 color = COLOR;
+	#endif
+
+	float cutoff = SCREEN_UV.x;
+	float cutoff2 = -SCREEN_UV.x;
+
+	#ifdef USE_TERMINATOR
+
+	float terminator_size_uv;
+
+
+
+
+	#endif
+	if (progress < cutoff) {
+		color.a = 0.0; // Hide outside the progress limit
+	}
+	// Right-to-left progressive cutoff
+	else if (progress2 < cutoff2) {
+		color.a = 0.0; // Hide outside the second progress limit
+	}
+
+	COLOR = color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onpgj"]
+shader = SubResource("Shader_vl382")
+shader_parameter/progress = 1.0
+shader_parameter/progress2 = 1.0
+shader_parameter/terminator_color = Color(1, 1, 1, 1)
+shader_parameter/terminator_size_px = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4stx"]
+atlas = ExtResource("13_0u2tl")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq4t7"]
+atlas = ExtResource("14_gxry3")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bo482"]
+atlas = ExtResource("16_8gn51")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24ecu"]
+atlas = ExtResource("14_gxry3")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yjsp"]
+atlas = ExtResource("15_qgd05")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l7n6o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4stx")
+}],
+"loop": 1,
+"name": &"AggroShell",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq4t7")
+}],
+"loop": 1,
+"name": &"ClampCore",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bo482")
+}],
+"loop": 1,
+"name": &"Master",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24ecu")
+}],
+"loop": 1,
+"name": &"MoshPunch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4yjsp")
+}],
+"loop": 1,
+"name": &"Player",
+"speed": 5.0
+}]
 
 [node name="Main" type="Node3D" unique_id=221742763 groups=["MAIN"]]
 process_mode = 3
@@ -94,35 +219,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 libraries/ = SubResource("AnimationLibrary_7mycd")
 
 [node name="MusicAudio" type="AudioStreamPlayer" parent="." unique_id=2104534470]
-stream = ExtResource("2_yfnky")
+stream = ExtResource("2_263nr")
 volume_db = -20.0
+autoplay = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1046788296]
 environment = ExtResource("3_qvhdm")
 
 [node name="GameParty" type="Node3D" parent="." unique_id=832557118]
 
-[node name="MainCharacterWorld" parent="GameParty" unique_id=413355732 groups=["PLAYER"] instance=ExtResource("2_5jks7")]
-process_mode = 1
-icon = ExtResource("10_rkan4")
-
-[node name="pivote" type="Node3D" parent="GameParty/MainCharacterWorld" unique_id=1654025448]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 1)
+[node name="pivote" type="Node3D" parent="GameParty" unique_id=1654025448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0.8381457)
 script = ExtResource("3_yfnky")
 intensity = Vector3(2.4, 3.6, 0)
 
-[node name="Camera2D" type="Camera3D" parent="GameParty/MainCharacterWorld/pivote" unique_id=1799498933 groups=["CAMERA"]]
+[node name="Camera2D" type="Camera3D" parent="GameParty/pivote" unique_id=1799498933 groups=["CAMERA"]]
 far = 10.0
 script = ExtResource("4_nxd7e")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="GameParty/MainCharacterWorld/pivote/Camera2D" unique_id=2055701294]
-transform = Transform3D(1, 0, 0, 0, 0.9396927, -0.34202027, 0, 0.34202024, 0.9396927, 0, -0.011879072, -0.093379796)
-visible = false
-extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_5h11f")
-skeleton = NodePath("../../../../..")
-
-[node name="Followers" type="Node3D" parent="GameParty" unique_id=688657761]
 
 [node name="Dumpster" type="Node3D" parent="." unique_id=1661436597]
 
@@ -142,3 +255,95 @@ offset_right = 0.33581543
 offset_bottom = -0.11201477
 
 [node name="BarsControl" parent="CanvasLayer" unique_id=1280381816 instance=ExtResource("12_dy0cy")]
+
+[node name="MainMenu" type="Control" parent="CanvasLayer" unique_id=208036280]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -649.0
+offset_right = 40.0
+offset_bottom = -609.0
+scale = Vector2(5, 5)
+mouse_filter = 1
+script = ExtResource("12_oagap")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/MainMenu" unique_id=779151276]
+layout_mode = 0
+offset_right = 230.4
+offset_bottom = 129.59999
+mouse_filter = 1
+color = Color(0.62890625, 0.62890625, 0.62890625, 0.48235294)
+
+[node name="Node2D" type="Node2D" parent="CanvasLayer/MainMenu" unique_id=365737917]
+
+[node name="Node2D" type="Node2D" parent="CanvasLayer/MainMenu/Node2D" unique_id=257634793]
+
+[node name="Button" type="Button" parent="CanvasLayer/MainMenu/Node2D/Node2D" unique_id=1759859439]
+offset_left = 85.799995
+offset_top = 25.599995
+offset_right = 145.4
+offset_bottom = 76.79999
+
+[node name="CharacterCard" type="AnimatedSprite2D" parent="CanvasLayer/MainMenu/Node2D/Node2D" unique_id=48532028]
+material = SubResource("ShaderMaterial_onpgj")
+position = Vector2(116.00001, 44.8)
+scale = Vector2(0.9999998, 0.9999998)
+sprite_frames = SubResource("SpriteFrames_l7n6o")
+animation = &"Master"
+
+[node name="Node2D2" type="Node2D" parent="CanvasLayer/MainMenu/Node2D" unique_id=2047276867]
+
+[node name="Button" type="Button" parent="CanvasLayer/MainMenu/Node2D/Node2D2" unique_id=1545563337]
+offset_left = 17.000008
+offset_top = 26.000004
+offset_right = 76.600006
+offset_bottom = 77.2
+
+[node name="CharacterCard" type="AnimatedSprite2D" parent="CanvasLayer/MainMenu/Node2D/Node2D2" unique_id=1664813789]
+material = SubResource("ShaderMaterial_onpgj")
+position = Vector2(49.600014, 44.800003)
+scale = Vector2(0.9999998, 0.9999998)
+sprite_frames = SubResource("SpriteFrames_l7n6o")
+animation = &"Master"
+
+[node name="Node2D3" type="Node2D" parent="CanvasLayer/MainMenu/Node2D" unique_id=1978373596]
+
+[node name="Button" type="Button" parent="CanvasLayer/MainMenu/Node2D/Node2D3" unique_id=2061410362]
+offset_left = 151.8
+offset_top = 25.799995
+offset_right = 211.4
+offset_bottom = 76.99999
+
+[node name="CharacterCard" type="AnimatedSprite2D" parent="CanvasLayer/MainMenu/Node2D/Node2D3" unique_id=1030574991]
+material = SubResource("ShaderMaterial_onpgj")
+position = Vector2(181.59999, 44.800007)
+scale = Vector2(0.9999998, 0.9999998)
+sprite_frames = SubResource("SpriteFrames_l7n6o")
+animation = &"Master"
+
+[node name="MenuTest" type="Sprite2D" parent="CanvasLayer/MainMenu" unique_id=49340340]
+position = Vector2(115.20008, 64.80001)
+scale = Vector2(0.99999976, 0.99999976)
+texture = ExtResource("14_263nr")
+
+[node name="CharactersCards" type="Control" parent="CanvasLayer/MainMenu" unique_id=1049237551]
+anchors_preset = 0
+offset_left = 10.4
+offset_top = 105.59999
+offset_right = 10.4
+offset_bottom = 105.59999
+mouse_filter = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/MainMenu/CharactersCards" unique_id=2071652036]
+layout_mode = 0
+offset_left = -10.399998
+offset_top = -25.199987
+offset_right = 122.59999
+offset_bottom = 24.00001
+follow_focus = true
+draw_focus_border = true
+scroll_hint_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MainMenu/CharactersCards/ScrollContainer" unique_id=950399439]
+layout_mode = 2
+accessibility_region = true
+alignment = 1

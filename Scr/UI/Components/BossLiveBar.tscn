@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c2yx64t7u1ee"]
+
+[ext_resource type="Script" uid="uid://c3phcqxaokxa6" path="res://Scr/UI/Menus/boss_live_bar.gd" id="1_074vi"]
+
+[node name="BossLiveBar" type="Control" unique_id=834551724]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -921.6
+offset_bottom = -518.4
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+mouse_filter = 2
+script = ExtResource("1_074vi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=413752126]
+position = Vector2(119.99999, 109.99999)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="ProgressBar" type="TextureProgressBar" parent="." unique_id=1134209005]
+layout_mode = 0
+offset_left = 38.00001
+offset_top = 98.0
+offset_right = 190.59999
+offset_bottom = 122.0
+value = 100.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1246169140]
+layout_mode = 0
+offset_left = 36.8
+offset_top = 97.6
+offset_right = 175.8
+offset_bottom = 121.6
+value = 100.0

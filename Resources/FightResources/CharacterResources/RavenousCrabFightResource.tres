@@ -4,10 +4,15 @@
 [ext_resource type="Script" uid="uid://c0gecm4ujy755" path="res://Resources/FightResources/MovementsScripts/FightMovements.gd" id="1_qyfpi"]
 [ext_resource type="SpriteFrames" uid="uid://bocw3q1j52x1o" path="res://Resources/SpriteFramesResources/RavenousCrabBody.tres" id="2_mawh1"]
 [ext_resource type="Shape3D" uid="uid://cm0h38xmv1nsf" path="res://Resources/CollisionShapeSizes/ForFightCollisions/RaveousCrabClawCollision.tres" id="3_6bkqh"]
+[ext_resource type="Texture2D" uid="uid://345xbxty03sw" path="res://assets/Art/2DSprites/Icons/HealthBarRavenousCrabClaw1.png" id="3_7q1go"]
 [ext_resource type="Script" uid="uid://bw3watrbs53ld" path="res://Resources/FightResources/CharacterResources/FightResourceScript.gd" id="3_85045"]
 [ext_resource type="SpriteFrames" uid="uid://b5kkgmf1k4y5r" path="res://Resources/SpriteFramesResources/RavenousCrabClaw.tres" id="3_buwxe"]
+[ext_resource type="Texture2D" uid="uid://c5f7xn55adxtk" path="res://assets/Art/2DSprites/Icons/HealthBarRavenousCrabClaw2.png" id="4_msbq1"]
+[ext_resource type="Texture2D" uid="uid://4yjyvefyi5be" path="res://assets/Art/2DSprites/Icons/RavenousHealthbar1.png" id="5_injc5"]
 [ext_resource type="Shape3D" uid="uid://by06ioh6pb6u0" path="res://Resources/CollisionShapeSizes/ForFightCollisions/128x128.tres" id="5_lhy8v"]
+[ext_resource type="Texture2D" uid="uid://de7024161v0gw" path="res://assets/Art/2DSprites/Icons/RavenousHealthbar4.png" id="7_injc5"]
 [ext_resource type="Script" uid="uid://b1b2346p0gbef" path="res://Resources/FightResources/MovementsScripts/HeavyJumpFightMovement.gd" id="7_mawh1"]
+[ext_resource type="Texture2D" uid="uid://qwkhqycktn2" path="res://assets/Art/2DSprites/Icons/RavenousHealthbar3.png" id="7_msbq1"]
 
 [sub_resource type="Resource" id="Resource_6bkqh"]
 script = ExtResource("1_2f7f6")
@@ -15,6 +20,11 @@ character = ExtResource("3_buwxe")
 selector_point_position = Vector3(0, 0.4, 0)
 local_life = 7.0
 local_defense = 3.0
+health_bar_texture_under = ExtResource("4_msbq1")
+health_bar_texture_over = ExtResource("5_injc5")
+health_bar_texture_progress = ExtResource("3_7q1go")
+progress_bar_position = Vector2(175, 92)
+sprite_bar_position = Vector2(120, 110)
 shape3D = ExtResource("3_6bkqh")
 shape_position = Vector3(0, 0.07, 0.11)
 metadata/_custom_type_script = "uid://dmmvynklhh8f0"
@@ -25,6 +35,10 @@ character = ExtResource("2_mawh1")
 main_body_part = true
 selector_point_position = Vector3(0, 0.55, -0.038)
 local_life = 25.0
+health_bar_texture_under = ExtResource("7_injc5")
+health_bar_texture_progress = ExtResource("7_msbq1")
+progress_bar_position = Vector2(38, 98)
+sprite_bar_position = Vector2(120, 110)
 shape3D = ExtResource("5_lhy8v")
 shape_position = Vector3(0, 0.207, 0.067)
 metadata/_custom_type_script = "uid://dmmvynklhh8f0"

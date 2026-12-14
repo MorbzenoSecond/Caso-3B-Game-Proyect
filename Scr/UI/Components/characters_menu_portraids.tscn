@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://bxlvc5dmn8a1y"]
+
+[ext_resource type="Texture2D" uid="uid://brx45tb8d8d3d" path="res://assets/Art/2DSprites/Bass_spritesheet.png" id="1_1tg50"]
+[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://assets/Art/2DSprites/Cangrejos.png" id="2_5tamv"]
+[ext_resource type="Texture2D" uid="uid://cgpvx5yx25n72" path="res://assets/Art/2DSprites/SpriteSheets/Entities/Knight.png" id="3_vu71k"]
+[ext_resource type="Texture2D" uid="uid://b86bu8d84h12w" path="res://assets/Art/2DSprites/SpriteSheets/Entities/Player.png" id="4_su1ea"]
+
+[sub_resource type="Shader" id="Shader_vl382"]
+code = "shader_type canvas_item;
+
+// License: CC0
+// Author: Ultipuk, https://ultipuk.xyz
+// Link: https://godotshaders.com/shader/desaturated-and-darkened-texture-progress
+
+#define USE_TERMINATOR
+ //#define USE_UV_BASED_TERMINATOR_SIZE
+ //#define USE_SAMPLER_TEXTURE
+
+/** Use this from the editor for interpolation. */
+uniform float progress: hint_range(-1.0, 1.0) = 0.5;
+uniform float progress2: hint_range(-1.0, 1.0) = 0.5;
+#ifdef USE_SAMPLER_TEXTURE
+/** Just a texture. */
+uniform sampler2D albedo_texture : source_color;
+#endif
+
+#ifdef USE_TERMINATOR
+group_uniforms terminator;
+/** Terminator color. */
+uniform vec4 terminator_color: source_color = vec4(1.0);
+	#ifdef USE_UV_BASED_TERMINATOR_SIZE
+	/** Terminator size in UV coords. */
+	uniform float terminator_size: hint_range(0.0, 1.0) = 0.012;
+	#else
+	/** Terminator size in pixels. */
+	uniform float terminator_size_px: hint_range(0.0, 64.0, 1.0) = 4.0;
+	#endif
+#endif
+
+void fragment() {
+	#ifdef USE_SAMPLER_TEXTURE
+	vec4 color = texture(albedo_texture, UV);
+	#else
+	vec4 color = COLOR;
+	#endif
+
+	float cutoff = SCREEN_UV.x;
+	float cutoff2 = -SCREEN_UV.x;
+
+	#ifdef USE_TERMINATOR
+
+	float terminator_size_uv;
+
+
+
+
+	#endif
+	if (progress < cutoff) {
+		color.a = 0.0; // Hide outside the progress limit
+	}
+	// Right-to-left progressive cutoff
+	else if (progress2 < cutoff2) {
+		color.a = 0.0; // Hide outside the second progress limit
+	}
+
+	COLOR = color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onpgj"]
+shader = SubResource("Shader_vl382")
+shader_parameter/progress = 1.0
+shader_parameter/progress2 = 1.0
+shader_parameter/terminator_color = Color(1, 1, 1, 1)
+shader_parameter/terminator_size_px = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4stx"]
+atlas = ExtResource("1_1tg50")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq4t7"]
+atlas = ExtResource("2_5tamv")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bo482"]
+atlas = ExtResource("3_vu71k")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24ecu"]
+atlas = ExtResource("2_5tamv")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yjsp"]
+atlas = ExtResource("4_su1ea")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l7n6o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4stx")
+}],
+"loop": 1,
+"name": &"AggroShell",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq4t7")
+}],
+"loop": 1,
+"name": &"ClampCore",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bo482")
+}],
+"loop": 1,
+"name": &"Master",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24ecu")
+}],
+"loop": 1,
+"name": &"MoshPunch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4yjsp")
+}],
+"loop": 1,
+"name": &"Player",
+"speed": 5.0
+}]
+
+[node name="CharactersMenuPortraids" type="Node2D" unique_id=1410585692]
+
+[node name="Button" type="Button" parent="." unique_id=1366351636]
+offset_left = 19.799994
+offset_top = 25.599983
+offset_right = 79.39999
+offset_bottom = 76.79998
+
+[node name="CharacterCard" type="AnimatedSprite2D" parent="." unique_id=1113113245]
+material = SubResource("ShaderMaterial_onpgj")
+position = Vector2(49.200005, 44.799988)
+scale = Vector2(0.9999998, 0.9999998)
+sprite_frames = SubResource("SpriteFrames_l7n6o")
+animation = &"Master"

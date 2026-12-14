@@ -16,6 +16,7 @@ func label_tween(label: Label):
 
 func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouse and Input.is_action_just_pressed("click"):
+		print("a")
 		GameDataManager.save(GameDataManager.current_room)
 		#var save_label = GameDataManager.MAIN.get_node("CanvasInfo").get_node("SaveLabel")
 		#label_tween(save_label)

@@ -1,3 +1,4 @@
+
 extends AnimatedSprite3D
 
 const AFTERIMAGESCENE = preload("res://Scr/SpecialEffects/AfterImages.tscn")
@@ -30,7 +31,8 @@ func spawn_afterimage():
 	)
 
 func set_collision_size():
+	print(sprite_frames.get_frame_texture("Idle", 0).get_size() )
 	if sprite_frames.get_frame_texture("Idle", 0).get_size() == Vector2(128,128):
-		position.y += 0.42
+		position.y = 0.52
 	if sprite_frames.get_frame_texture("Idle", 0).get_size() == Vector2(64,64):
-		position.y += 0.133
+		position.y = 0.12

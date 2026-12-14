@@ -41,3 +41,4 @@ animations = [{
 "name": &"Punched",
 "speed": 5.0
 }]
+metadata/offset_position_for_ui = Vector2(0, 0)

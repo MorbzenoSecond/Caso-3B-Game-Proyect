@@ -4,7 +4,6 @@ extends Control
 @onready var buttons =$Control/ButtonMovementControl
 @onready var timer = $Timer
 
-
 var map_speed = 75
 
 var tween : Tween
@@ -15,8 +14,8 @@ var map_manipulate_mode : bool = false
 func _process(delta: float) -> void:
 	buttons_process_logic(delta)
 	
-	if !map_manipulate_mode:
-		maps.position = -Vector2(GameDataManager.MAIN.MainCharacter.global_position.x, GameDataManager.MAIN.MainCharacter.global_position.z) * 50 + Vector2(120,120)
+	if !map_manipulate_mode and GameDataManager.MAIN.current_main_character:
+		maps.position = -Vector2(GameDataManager.MAIN.current_main_character.global_position.x, GameDataManager.MAIN.current_main_character.global_position.z) * 50 + Vector2(120,120)
 	
 	if Input.is_action_just_pressed("MapButton"):
 		if go_out:

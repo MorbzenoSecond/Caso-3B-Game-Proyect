@@ -1,18 +1,17 @@
 extends Node3D
 
 const FIGHT_SCENE = preload("res://Scr/Combat/fight_scene.tscn")
-const PARTY_MEMBER = preload("res://Scr/Entities/InWorld/walking_friend_in_map.tscn")
+const PARTY_MEMBER = preload("res://Scr/Entities/InWorld/WalkingPlayerInMap.tscn")
 
-@onready var camera = $GameParty/MainCharacterWorld/pivote/Camera2D
-@onready var pivote = $GameParty/MainCharacterWorld/pivote
-@onready var MainCharacter = $GameParty/MainCharacterWorld
+@onready var camera = $GameParty/pivote/Camera2D
+@onready var pivote = $GameParty/pivote
 @onready var dumpster = $Dumpster
 @onready var WorldEnvironmentNode = $WorldEnvironment
 @onready var fight_node = $NodoDePelea
 @onready var event_runner = $EventScript
 @onready var mini_map = $CanvasLayer/MiniMapControl
 @onready var bars_control = $CanvasLayer/BarsControl/AnimationPlayer
-
+var current_main_character : CharacterBody3D
 
 var is_fight_active : bool = false
 var characters : Dictionary = {
@@ -46,24 +45,63 @@ func _process(_delta: float) -> void:
 			#camera.rotate_x(deg_to_rad(-2.0))
 
 func setup():
-	MainCharacter.last_save_point_position = GameDataManager.CurrentRoomNode.get_spawn_point()
-	MainCharacter.teleport_last_save_point()
 	instanciate_party_members()
+	current_main_character.last_save_point_position = GameDataManager.CurrentRoomNode.get_spawn_point()
+	current_main_character.teleport_last_save_point()
 	create_map()
+	$CanvasLayer/MainMenu.set_characters()
 
 func instanciate_party_members():
 	for player  in GameDataManager.data["Characters"]:
-		var resoure_path =  "res://Resources/EnemiesInMap/" + player["name"] + "Resource.tres"
-		if player["party_status"] == "leader":
-			MainCharacter.stats = load(resoure_path)
-			MainCharacter.set_sprite_frames()
-			continue
-		var character = PARTY_MEMBER.instantiate()
+		if player["party_status"] != "available":
+			if player["party_status"] == "leader":
+				var character : WalkingNPCInMap = PARTY_MEMBER.instantiate()
+				
+				$GameParty.add_child(character)
+				var resoure_path =  "res://Resources/EnemiesInMap/" + player["name"] + "Resource.tres"
+				current_main_character = character
+				character.stats = load(resoure_path)
+				character.set_sprite_frames()
+				$GameParty/pivote.reparent(current_main_character)
+				character.stats = load(resoure_path)
+				character.set_sprite_frames()
+
+	for player  in GameDataManager.data["Characters"]:
+		if player["party_status"] != "available":
+			if player["party_status"] == "member":
+				var character : WalkingNPCInMap = PARTY_MEMBER.instantiate()
+				
+				$GameParty.add_child(character)
+				var resoure_path =  "res://Resources/EnemiesInMap/" + player["name"] + "Resource.tres"
+				character.stats = load(resoure_path)
+				character.set_sprite_frames()
+				character.stats = load(resoure_path)
+				character.target_pos = current_main_character
+				character.state_machine.change_state("NotControllable")
+				character.set_sprite_frames()
+				character.global_position  = character.get_random_nearby_position(current_main_character.global_position)
+
+func update_characters():
+	var i = 0
+	print(GameDataManager.data["Characters"])
+	for player  in GameDataManager.data["Characters"]:
 		
-		character.stats = load(resoure_path)
+		if player["party_status"] != "available":
+			
 		
-		$GameParty/Followers.add_child(character)
-		character.global_position  = character.get_random_nearby_position(MainCharacter.global_position)
+			var resoure_path =  "res://Resources/EnemiesInMap/" + player["name"] + "Resource.tres"
+			if player["party_status"] == "leader":
+				current_main_character.stats = load(resoure_path)
+				print($GameParty.get_child(i).stats)
+				current_main_character.set_sprite_frames()
+				i += 1
+				continue
+			if player["party_status"] == "not_avaliable":
+				return
+
+			$GameParty.get_child(i).stats = load(resoure_path)
+			i += 1
+		
 
 func enter_event():
 	GameDataManager.BlockedInputs = true
@@ -78,6 +116,7 @@ func start_fight(enemy_data, scenary_fight_background, scenary_fight_music, enem
 	is_fight_active = true
 	for i in get_tree().get_nodes_in_group("PROYECTILE"):
 		i.queue_free()
+	print(enemy_data)
 	music_selector(scenary_fight_music)
 	$AnimationPlayer.play("new_animation")
 	
@@ -88,17 +127,15 @@ func start_fight(enemy_data, scenary_fight_background, scenary_fight_music, enem
 func _instanciate_fight(enemy_data : Dictionary, _scenary_fight_background, enemies_nodes : Array):
 	var index = 1
 	for player in GameDataManager.data["Characters"]:
-		characters["players"].append({"id": index,  "name": player["name"], "level": player["level"], "type": "player"})
-		index += 1
-	
+		if player["party_status"] == "leader" or player["party_status"] == "member":
+			characters["players"].append({"id": index,  "name": player["name"], "level": player["level"], "type": "player"})
+			index += 1
 	for enemy in enemy_data["Enemies"]:
 		characters["enemies"].append({"id": index,  "name": enemy["name"], "level": enemy["level"], "type": "enemy" })
 		index += 1
 	
-	fight_node.get_child(0).charactersInBattleArray.merge(characters)
-	fight_node.get_child(0).enemies_origin_nodes = enemies_nodes
-	fight_node.get_child(0).global_position = MainCharacter.global_position + Vector3(0,10,0)
-	fight_node.get_child(0).setup()
+
+	fight_node.get_child(0).setup(characters, enemies_nodes)
 	pivote.reparent(fight_node.get_child(0))
 	camera.projection = 1
 	camera.size = 2
@@ -114,7 +151,7 @@ func finish_fight():
 	$GameParty.process_mode = Node.PROCESS_MODE_INHERIT
 	characters["players"].clear()
 	characters["enemies"].clear()
-	pivote.reparent(MainCharacter)
+	pivote.reparent(current_main_character)
 	music_selector($WorldNode.get_child(0).scenary_music)
 	fight_node.get_child(0).global_position = Vector3(0,0,50)
 	pivote.position = Vector3(0, 0.27, 1)

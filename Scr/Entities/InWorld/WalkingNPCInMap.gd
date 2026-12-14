@@ -10,12 +10,6 @@ class_name WalkingNPCInMap
 var direction : Vector3 = Vector3(0,0,0)
 var player_is_in : bool = false
 
-func get_random_nearby_position(positionType: Vector3):
-	var random_x = positionType.x + randf_range( -0.75, 0.75)
-	var random_y = positionType.y + randf_range( -0.75, 0.75)
-	var random_z = positionType.z + randf_range( -0.75, 0.75)
-	return Vector3(random_x, random_y, random_z)
-
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 

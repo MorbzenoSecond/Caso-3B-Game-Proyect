@@ -30,6 +30,5 @@ actions_positions = Vector3(0, -0.13, 0)
 base_speed = 20.0
 base_damage = 3.0
 BodyParts = Array[ExtResource("1_m8d2d")]([SubResource("Resource_lnqsh")])
-input = "S"
 input_color = Color(0.7058824, 0.1254902, 0.16470589, 1)
 metadata/_custom_type_script = "uid://bw3watrbs53ld"

@@ -1,29 +1,34 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dodm3dwr4014l"]
 
+[ext_resource type="Texture2D" uid="uid://b86bu8d84h12w" path="res://assets/Art/2DSprites/SpriteSheets/Entities/Player.png" id="1_h3hqg"]
 [ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://assets/Art/2DSprites/Cangrejos.png" id="1_hlbs1"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hlbs1"]
-atlas = ExtResource("1_hlbs1")
-region = Rect2(120, 0, 40, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2rmy"]
+atlas = ExtResource("1_h3hqg")
+region = Rect2(64, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l737m"]
-atlas = ExtResource("1_hlbs1")
-region = Rect2(120, 0, 40, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_25b4w"]
+atlas = ExtResource("1_h3hqg")
+region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_exgvr"]
 atlas = ExtResource("1_hlbs1")
 region = Rect2(120, 0, 40, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hn46l"]
-atlas = ExtResource("1_hlbs1")
-region = Rect2(120, 0, 40, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb12k"]
+atlas = ExtResource("1_h3hqg")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4br4"]
+atlas = ExtResource("1_h3hqg")
+region = Rect2(64, 0, 64, 64)
 
 [resource]
 resource_name = "Player"
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hlbs1")
+"texture": SubResource("AtlasTexture_b2rmy")
 }],
 "loop": 1,
 "name": &"Death",
@@ -31,7 +36,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l737m")
+"texture": SubResource("AtlasTexture_25b4w")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -40,6 +45,9 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_exgvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb12k")
 }],
 "loop": 1,
 "name": &"Punched",
@@ -47,9 +55,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hn46l")
+"texture": SubResource("AtlasTexture_v4br4")
 }],
 "loop": 1,
 "name": &"attack",
 "speed": 5.0
 }]
+metadata/offset_position_for_ui = Vector2(0, -10)

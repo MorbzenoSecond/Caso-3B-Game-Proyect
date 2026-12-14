@@ -1,39 +1,27 @@
 [gd_scene format=3 uid="uid://bvs4i5thex2gf"]
 
 [ext_resource type="Script" uid="uid://dx3oxnl8oom4f" path="res://Scr/Entities/InWorld/WalkingPlayerInMap.gd" id="1_o60ur"]
-[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://assets/Art/2DSprites/Cangrejos.png" id="2_o60ur"]
 [ext_resource type="Resource" uid="uid://dc8ychgbrs3im" path="res://Resources/EnemiesInMap/PlayerResource.tres" id="2_ug84t"]
 [ext_resource type="Script" uid="uid://xiscktksb6o4" path="res://Scr/SpecialEffects/AnimatedSprites.gd" id="3_mg1ux"]
+[ext_resource type="Texture2D" uid="uid://r567o2w3830f" path="res://assets/Art/2DSprites/flecha.png" id="3_q2b2f"]
+[ext_resource type="SpriteFrames" uid="uid://dodm3dwr4014l" path="res://Resources/SpriteFramesResources/Player.tres" id="4_q2b2f"]
 [ext_resource type="Script" uid="uid://srhxtk46w3b7" path="res://Scr/Core/State_Machine.gd" id="5_ug84t"]
 [ext_resource type="Script" uid="uid://bygw5auov1vju" path="res://Scr/Entities/InWorld/player_default.gd" id="6_q2b2f"]
 [ext_resource type="Script" uid="uid://cqf6bxru8gte6" path="res://Scr/Entities/InWorld/player_in_cutscene.gd" id="7_ug84t"]
+[ext_resource type="Script" uid="uid://cago4lh24lu7p" path="res://Scr/Entities/InWorld/not_controllable.gd" id="9_6y1a8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o60ur"]
 size = Vector3(0.14, 0.315, 0.08)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mg1ux"]
-size = Vector3(0.241919, 0.411368, 0.225195)
+size = Vector3(0.241919, 0.44201213, 0.225195)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mg1ux"]
-atlas = ExtResource("2_o60ur")
-region = Rect2(120, 0, 40, 40)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_a444n"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mg1ux")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[node name="MainCharacterWorld" type="CharacterBody3D" unique_id=188476495]
+[node name="MainCharacterWorld" type="CharacterBody3D" unique_id=188476495 groups=["PLAYER"]]
 collision_layer = 5
 collision_mask = 3
 script = ExtResource("1_o60ur")
 stats = ExtResource("2_ug84t")
+icon = ExtResource("3_q2b2f")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=378974038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0425977, 0)
@@ -42,19 +30,22 @@ shape = SubResource("BoxShape3D_o60ur")
 [node name="Area3D" type="Area3D" parent="." unique_id=617601795]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1515787518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015322059, 0)
 shape = SubResource("BoxShape3D_mg1ux")
 
 [node name="RotableObjects" type="Node3D" parent="." unique_id=828104364]
 transform = Transform3D(1, 0, 0, 0, 1, -2.98023e-08, 0, 2.98023e-08, 1, 0, 0, 0)
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="RotableObjects" unique_id=510121173]
-transform = Transform3D(1, 0, 0, 0, 1, 2.98023e-08, 0, -2.98023e-08, 1, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 2.98023e-08, 0, -2.98023e-08, 1, 0, 0.44, 0)
 cast_shadow = 2
 alpha_cut = 2
 texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_a444n")
+sprite_frames = ExtResource("4_q2b2f")
+animation = &"Idle"
+frame_progress = 0.51370245
 script = ExtResource("3_mg1ux")
-color = Color(0.514, 0.804, 0.086, 0)
+color = Color(0.5137611, 0.8042172, 0.086104214, 0)
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=971302934]
 target_desired_distance = 0.2
@@ -69,3 +60,6 @@ script = ExtResource("6_q2b2f")
 
 [node name="InCutscene" type="Node" parent="StateMachine" unique_id=511210653]
 script = ExtResource("7_ug84t")
+
+[node name="NotControllable" type="Node" parent="StateMachine" unique_id=1978143293]
+script = ExtResource("9_6y1a8")

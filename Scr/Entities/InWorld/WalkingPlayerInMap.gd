@@ -1,4 +1,5 @@
-extends WalkingCharacterInMap
+@tool
+extends WalkingNPCInMap
 
 const JUMP_VELOCITY = 1
 var RUN_MAX_SPEED :float= 0.2
@@ -14,10 +15,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-
-func basic_movement(delta, direction):
-	velocity.x = move_toward(velocity.x, direction.x * stats.RUN_MAX_SPEED, ACCELERATION * delta)
-	velocity.z = move_toward(velocity.z, direction.z * stats.RUN_MAX_SPEED, ACCELERATION * delta)
 
 func teleport_last_save_point():
 	global_position = last_save_point_position

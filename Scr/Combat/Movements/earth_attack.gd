@@ -59,7 +59,7 @@ func _process(delta: float) -> void:
 				$Movement/Sprite3D.modulate = Color("ffffffff")
 				tween.set_speed_scale(1)
 
-			if Input.is_action_just_pressed(origin_entity.FightResourceStats.input):
+			if Input.is_action_just_pressed(origin_entity.get_meta("Input")):
 				invoke()
 
 func invoke():

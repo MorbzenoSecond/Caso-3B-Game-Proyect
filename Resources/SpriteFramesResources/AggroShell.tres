@@ -109,3 +109,4 @@ animations = [{
 "name": &"attack",
 "speed": 7.0
 }]
+metadata/offset_position_for_ui = Vector2(0, -8)

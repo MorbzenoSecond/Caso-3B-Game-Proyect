@@ -32,9 +32,9 @@ func check_if_can_hit(target, self_node, effect):
 		tween.tween_property(self_node, "global_position:x", target.get_marker_position("hit_position_1").x -0.9, 0.25)\
 			.set_ease(Tween.EASE_OUT)
 		
-		tween.parallel().tween_property(target, "global_position:y", target.global_position.y + 1, 0.2)\
+		tween.parallel().tween_property(target.origin_entity, "global_position:y", target.global_position.y + 1, 0.2)\
 			.set_ease(Tween.EASE_OUT)
-		tween.tween_property(target, "global_position:y", target_original_y_position, 0.1)\
+		tween.tween_property(target.origin_entity, "global_position:y", target_original_y_position, 0.1)\
 			.set_trans(Tween.TRANS_BOUNCE)\
 			.set_ease(Tween.EASE_OUT)
 	#

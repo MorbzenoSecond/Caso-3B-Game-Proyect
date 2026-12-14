@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var movements_container = $CanvasLayer/FightInterface/MovementTypeControl/ScrollContainer/VBoxContainer
 @onready var fight_interface = $CanvasLayer/FightInterface
-@onready var movement_card = $CanvasLayer/Node2D/CharacterMovementCard
+@onready var movement_card = $CanvasLayer/CharacterMovementCard
 @onready var inputs_comands = $CanvasLayer/InputsComands
 @onready var mouse_follower = $CanvasLayer/MouseFollower
 
@@ -27,13 +27,33 @@ const END_FIGHT_SCENE = preload("res://Scr/Combat/fight_end_scene.tscn")
 const TYPE_MOVEMENT_SCENE = preload("res://Scr/UI/Components/type_attack_button.tscn")
 const INPUT_BUTTONS = preload("res://Scr/UI/Components/input_buttons.tscn")
 const ITEM_INVOKER_SCENE = preload("res://Scr/Combat/movement_components/ItemInvoker.tscn")
+const BOSS_HEALTH_BAR_SCENE = preload("res://Scr/UI/Components/BossLiveBar.tscn")
 
-func setup():
+func setup(new_character, new_enemy_nodes):
+	charactersInBattleArray.merge(new_character)
+	enemies_origin_nodes = new_enemy_nodes
+	global_position = Vector3(0,10,0)
 	$CanvasLayer.visible = true
 	await set_keys()
 	await turns()
 	enterExitAnimation()
 	$AnimationPlayer.play("ingrese")
+
+func create_health_bar(body_part_data):
+	var new_health_bar = BOSS_HEALTH_BAR_SCENE.instantiate()
+	
+	$CanvasLayer/BossHealthBar.add_child(new_health_bar)
+	new_health_bar.sprite_texture_over.position = body_part_data.sprite_bar_position
+	new_health_bar.health_process_bar.position = body_part_data.progress_bar_position
+	new_health_bar.health_texture_process_bar.position = body_part_data.progress_bar_position
+	
+	new_health_bar.sprite_texture_over.texture = body_part_data.health_bar_texture_over
+
+	new_health_bar.position = Vector2.ZERO
+	
+	return new_health_bar
+
+
 
 func clean():
 	battle_paused = false
@@ -258,6 +278,7 @@ func chooseBackgroundScenary(scenary_fight_background):
 
 #region Button instanciate
 func prepare_scape_options(node):
+	modulate_body_parts(node.main_body_part, false, Color("ffffff"))
 	var scape_button = TYPE_MOVEMENT_SCENE.instantiate()
 	movements_container.add_child(scape_button)
 	scape_button.appear_animation()
@@ -265,53 +286,102 @@ func prepare_scape_options(node):
 	scape_button.button.button_down.connect(_on_scape_button_pressed)
 
 func prepare_attack_options(node):
-	camera_control(node.position, 1.1)
+	camera_control(node.position + Vector3(-0.45, -0.2, 0), 1.1)
+	modulate_body_parts(node.main_body_part)
 	if node:
 		for attack : Resource in node.FightResourceStats.SpecialActions:
-			var button = TYPE_MOVEMENT_SCENE.instantiate()
-			movements_container.add_child(button)
-			button.movement_resource = attack
-			button.button.button_down.connect(_on_attack_button_pressed.bind(button, node))
-			button.appear_animation()
+			if !attack.unique_movement:
+				var button = TYPE_MOVEMENT_SCENE.instantiate()
+				movements_container.add_child(button)
+				button.movement_resource = attack
+				button.description_label.text = attack.description.to_upper()
+				button.button.button_down.connect(_on_attack_button_pressed.bind(button, node))
+				button.appear_animation()
 
-			if attack.resource_name:
-				button.number_label.text = str(int(attack.energy_consumtion))
-				button.name_label.text = attack.resource_name
+				if attack.resource_name:
+					button.number_label.text = str(int(attack.energy_consumtion))
+					button.name_label.text = attack.resource_name
 
-			match button.movement_resource.attack_target:
-				button.movement_resource.attackTarget.can_only_target_himself:
-					button.sprite.play("can_only_target_himself")
-				button.movement_resource.attackTarget.can_target_all_enemies:
-					button.sprite.play("can_target_all_enemies")
-				button.movement_resource.attackTarget.can_only_target_enemies:
-					button.sprite.play("can_only_target_enemies")
-				button.movement_resource.attackTarget.can_only_target_allies:
-					button.sprite.play("can_only_target_allies")
-				button.movement_resource.attackTarget.can_target_all_allies:
-					button.sprite.play("can_target_all_allies")
-				button.movement_resource.attackTarget.can_target_everybody:
-					button.sprite.play("can_target_everybody")
+				match button.movement_resource.attack_target:
+					button.movement_resource.attackTarget.can_only_target_himself:
+						button.sprite.play("can_only_target_himself")
+					button.movement_resource.attackTarget.can_target_all_enemies:
+						button.sprite.play("can_target_all_enemies")
+					button.movement_resource.attackTarget.can_only_target_enemies:
+						button.sprite.play("can_only_target_enemies")
+					button.movement_resource.attackTarget.can_only_target_allies:
+						button.sprite.play("can_only_target_allies")
+					button.movement_resource.attackTarget.can_target_all_allies:
+						button.sprite.play("can_target_all_allies")
+					button.movement_resource.attackTarget.can_target_everybody:
+						button.sprite.play("can_target_everybody")
 
-			match button.movement_resource.attack_effect:
-				button.movement_resource.attackEffect.neutral:
-					button.effects_animated_sprite_2D.play("neutral")
-				button.movement_resource.attackEffect.fire:
-					button.effects_animated_sprite_2D.play("fire")
-				button.movement_resource.attackEffect.chaos:
-					button.effects_animated_sprite_2D.play("chaos")
-				button.movement_resource.attackEffect.electricity:
-					button.effects_animated_sprite_2D.play("electricity")
-			
-			if button.movement_resource.movement_icon:
-				button.icon.texture = load(button.movement_resource.movement_icon.load_path)
+				match button.movement_resource.attack_effect:
+					button.movement_resource.attackEffect.neutral:
+						button.effects_animated_sprite_2D.play("neutral")
+					button.movement_resource.attackEffect.fire:
+						button.effects_animated_sprite_2D.play("fire")
+					button.movement_resource.attackEffect.chaos:
+						button.effects_animated_sprite_2D.play("chaos")
+					button.movement_resource.attackEffect.electricity:
+						button.effects_animated_sprite_2D.play("electricity")
+				
+				if button.movement_resource.movement_icon:
+					button.icon.texture = load(button.movement_resource.movement_icon.load_path)
+
+func prepare_unique_attack_options(node):
+	camera_control(node.position + Vector3(-0.45, -0.2, 0), 1.1)
+	modulate_body_parts(node.main_body_part)
+	if node:
+		for attack : FightMovements in node.FightResourceStats.SpecialActions:
+			if attack.unique_movement:
+				var button = TYPE_MOVEMENT_SCENE.instantiate()
+				movements_container.add_child(button)
+				button.movement_resource = attack
+				button.description_label.text = attack.description.to_upper()
+				button.button.button_down.connect(_on_attack_button_pressed.bind(button, node))
+				button.appear_animation()
+
+				if attack.resource_name:
+					button.number_label.text = str(int(attack.energy_consumtion))
+					button.name_label.text = attack.resource_name
+
+				match button.movement_resource.attack_target:
+					button.movement_resource.attackTarget.can_only_target_himself:
+						button.sprite.play("can_only_target_himself")
+					button.movement_resource.attackTarget.can_target_all_enemies:
+						button.sprite.play("can_target_all_enemies")
+					button.movement_resource.attackTarget.can_only_target_enemies:
+						button.sprite.play("can_only_target_enemies")
+					button.movement_resource.attackTarget.can_only_target_allies:
+						button.sprite.play("can_only_target_allies")
+					button.movement_resource.attackTarget.can_target_all_allies:
+						button.sprite.play("can_target_all_allies")
+					button.movement_resource.attackTarget.can_target_everybody:
+						button.sprite.play("can_target_everybody")
+
+				match button.movement_resource.attack_effect:
+					button.movement_resource.attackEffect.neutral:
+						button.effects_animated_sprite_2D.play("neutral")
+					button.movement_resource.attackEffect.fire:
+						button.effects_animated_sprite_2D.play("fire")
+					button.movement_resource.attackEffect.chaos:
+						button.effects_animated_sprite_2D.play("chaos")
+					button.movement_resource.attackEffect.electricity:
+						button.effects_animated_sprite_2D.play("electricity")
+				
+				if button.movement_resource.movement_icon:
+					button.icon.texture = load(button.movement_resource.movement_icon.load_path)
 
 func prepare_item_options(node):
-	camera_control(node.position, 1.1)
+	camera_control(node.position + Vector3(-0.45, -0.2, 0), 1.1)
+	modulate_body_parts(node.main_body_part)
 	if node:
 		for attack : Resource in $CanvasLayer/FightInterface.FightResourceStats.SpecialActions:
 			var button = TYPE_MOVEMENT_SCENE.instantiate()
 			movements_container.add_child(button)
 			button.movement_resource = attack
+			button.description_label.text = attack.description
 			button.button.button_down.connect(_on_item_button_pressed.bind(button, node))
 			
 			button.appear_animation()
@@ -349,38 +419,13 @@ func prepare_item_options(node):
 			if button.movement_resource.movement_icon:
 				button.icon.texture = load(button.movement_resource.movement_icon.load_path)
 
-
 func _on_attack_button_pressed(button_node, node):
 	if button_node.is_selected:
 		_on_button_double_pressed_movement(node)
 		return
 
-	await unselect_objetive()
-	await clear_entities()
-	
-	match button_node.movement_resource.attack_target:
-		button_node.movement_resource.attackTarget.can_only_target_himself: 
-			camera_control(node.position, 1.1)
-			select_itself(node)
-		button_node.movement_resource.attackTarget.can_target_all_enemies:
-			camera_control($EnemyPosiblePositions/Marker3D4.position, 1.7)
-			select_all_oponnents()
-		button_node.movement_resource.attackTarget.can_only_target_enemies:
-			camera_control($EnemyPosiblePositions/Marker3D4.position, 1.7)
-			select_random_oponents()
-		button_node.movement_resource.attackTarget.can_only_target_allies:
-			select_all_allies()
-		button_node.movement_resource.attackTarget.can_target_all_allies:
-			select_all_allies()
-		button_node.movement_resource.attackTarget.can_target_everybody:
-			pass
-	selected_target = button_node.movement_resource.attackTarget
-	target_enum = button_node.movement_resource.attack_target
-
-	for movement_container in movements_container.get_children():
-		movement_container.decrease_tween()
+	await select_entities(button_node, node)
 	node.selected_attack = button_node.movement_resource
-	button_node.grow_tween()
 	node.main_body_part.liveBarNode.show_energy_usage(node.actual_energy_capacity)
 
 func _on_item_button_pressed(button_node, node):
@@ -390,36 +435,42 @@ func _on_item_button_pressed(button_node, node):
 			return
 		_on_button_double_pressed_item(node)
 		return
+	fight_interface.selected_attack = button_node.movement_resource
+	select_entities(button_node, node)
 
+func select_entities(button_node, node):
 	await unselect_objetive()
 	await clear_entities()
 	
 	match button_node.movement_resource.attack_target:
 		button_node.movement_resource.attackTarget.can_only_target_himself: 
-			camera_control(node.position, 1.1)
+			camera_control(node.position + Vector3(-0.45, -0.2, 0), 1.1)
 			select_itself(node)
 		button_node.movement_resource.attackTarget.can_target_all_enemies:
-			camera_control($EnemyPosiblePositions/Marker3D4.position, 1.7)
+			camera_control($EnemyPosiblePositions/Marker3D4.position + Vector3(0.4, -0.1, 0), 1.7)
 			select_all_oponnents()
 		button_node.movement_resource.attackTarget.can_only_target_enemies:
-			camera_control($EnemyPosiblePositions/Marker3D4.position, 1.7)
+			camera_control($EnemyPosiblePositions/Marker3D4.position + Vector3(0.4, -0.1, 0), 1.4)
 			select_random_oponents()
 		button_node.movement_resource.attackTarget.can_only_target_allies:
-			select_all_allies()
+			camera_control($CharacterPosiblePositions/Marker3D.position + Vector3(-1.3, -0.1, 0), 1.4)
+			select_random_allies()
 		button_node.movement_resource.attackTarget.can_target_all_allies:
+			camera_control($CharacterPosiblePositions/Marker3D.position + Vector3(-1.3, -0.1, 0), 1.7)
 			select_all_allies()
 		button_node.movement_resource.attackTarget.can_target_everybody:
-			pass
+			camera_control(self.position + Vector3(0, 0.5, 0), 2.2)
+			select_all_entities()
 	selected_target = button_node.movement_resource.attackTarget
 	target_enum = button_node.movement_resource.attack_target
 	
 	for movement_container in movements_container.get_children():
 		movement_container.decrease_tween()
-	fight_interface.selected_attack = button_node.movement_resource
 	button_node.grow_tween()
 
 func _on_button_double_pressed_item(node):
 	if node:
+		modulate_body_parts(node.main_body_part, false, Color("ffffff"))
 		var active_characters : Array = []
 		
 		camera_control()
@@ -433,31 +484,38 @@ func _on_button_double_pressed_item(node):
 		await i.setup(selected_enemies, node)
 
 		active_characters.append_array(selected_enemies)
-		#movement_card.setup(active_characters, item, node.data["type"])
+		movement_card.setup(fight_interface.selected_attack.attack_effect, fight_interface.selected_attack.attackEffect ,fight_interface.selected_attack.movement_icon, active_characters, node.data["type"])
 		fight_interface.disappear_animation()
 
 		unselect_objetive()
 
 func _on_button_double_pressed_movement(node):
+	
 	if node.selected_attack:
+		modulate_body_parts(node.main_body_part, false, Color("ffffff"))
 		var active_characters : Array = []
 		
 		if node.selected_attack.energy_consumtion >= node.actual_energy_capacity:
 			GameDataManager.MAIN.camera.add_trauma(0.5)
 			return
-
+		
 		camera_control()
 		if !selected_enemies.is_empty():
 			for movement in movements_container.get_children():
 				movement.button.disabled = true
+		
 		node.basic_attack(selected_enemies)
+		print(selected_enemies)
 
 		if node.selected_attack.attack_target != node.selected_attack.attackTarget.can_only_target_himself:
 			active_characters.append(node.main_body_part)
-
+		
+		
 		active_characters.append_array(selected_enemies)
-		movement_card.setup(active_characters, node.selected_attack.resource_name, node.data["type"])
+		
+		movement_card.setup(node.selected_attack.attack_effect, node.selected_attack.attackEffect ,node.selected_attack.movement_icon, active_characters, node.data["type"])
 		fight_interface.disappear_animation()
+		fight_interface.close_movement_section()
 
 		unselect_objetive()
 
@@ -488,50 +546,53 @@ func unselect_objetive():
 
 func select_random_oponents():
 	if focussed_entities.is_empty():
-		var random_part : = get_tree().get_first_node_in_group("EnemyBodyPart")
-		if !random_part.get_node("AnimatedSprite3D").is_in_group("SELECTARROW"):
-			selected_enemies.append(random_part)
-			random_part.get_node("AnimatedSprite3D").add_to_group("SELECTARROW")
-			random_part.get_node("AnimatedSprite3D").material_override.set_shader_parameter("enable_outline", true)
+		var all_body_parts : = get_tree().get_first_node_in_group("EnemyBodyPart")
+		set_outline([all_body_parts])
 	else:
 		for entity in focussed_entities:
 			if entity["BodyPart"].origin_entity.data["type"] == "enemy":
 				if !entity["BodyPart"].get_node("AnimatedSprite3D").is_in_group("SELECTARROW"):
-					selected_enemies.append(entity["BodyPart"])
-					entity["BodyPart"].get_node("AnimatedSprite3D").add_to_group("SELECTARROW")
-					entity["BodyPart"].get_node("AnimatedSprite3D").material_override.set_shader_parameter("enable_outline", true)
+					set_outline(entity)
 					break
 
 func select_random_allies():
-	var random_part : = get_tree().get_first_node_in_group("AllyBodyPart")
-	if !random_part.get_node("AnimatedSprite3D").is_in_group("SELECTARROW"):
-		selected_enemies.append(random_part)
-		random_part.get_node("AnimatedSprite3D").add_to_group("SELECTARROW")
-		random_part.get_node("AnimatedSprite3D").material_override.set_shader_parameter("enable_outline", true)
+	var all_body_parts : = get_tree().get_first_node_in_group("AllyBodyPart")
+	set_outline([all_body_parts])
 
 func select_all_allies():
-	print("select all")
 	var all_body_parts : Array = get_tree().get_nodes_in_group("AllyBodyPart")
-	for i : Node3D in all_body_parts:
-		selected_enemies.append(i)
-		i.get_node("AnimatedSprite3D").add_to_group("SELECTARROW")
-		i.get_node("AnimatedSprite3D").material_override.set_shader_parameter("enable_outline", true)
-		i.get_node("AnimatedSprite3D").material_override.set_shader_parameter("outline_color", Color("ffff00"))
+	set_outline(all_body_parts)
 
 func select_itself(node):
-	for i : Node3D in node.body_parts:
-		selected_enemies.append(i)
-		i.get_node("AnimatedSprite3D").add_to_group("SELECTARROW")
-		i.get_node("AnimatedSprite3D").material_override.set_shader_parameter("enable_outline", true)
-		i.get_node("AnimatedSprite3D").material_override.set_shader_parameter("outline_color", Color("ffff00"))
+	set_outline(node.body_parts)
 
 func select_all_oponnents():
 	var all_body_parts : Array = get_tree().get_nodes_in_group("EnemyBodyPart")
-	for i : Node3D in all_body_parts:
+	set_outline(all_body_parts)
+
+func select_all_entities():
+	var all_body_parts : Array = get_tree().get_nodes_in_group("BodyPart")
+	set_outline(all_body_parts)
+
+var modulate_tween : Tween
+
+func set_outline(new_body_parts : Array):
+	for i : Node3D in new_body_parts:
 		selected_enemies.append(i)
 		i.get_node("AnimatedSprite3D").add_to_group("SELECTARROW")
 		i.get_node("AnimatedSprite3D").material_override.set_shader_parameter("enable_outline", true)
 		i.get_node("AnimatedSprite3D").material_override.set_shader_parameter("outline_color", Color("ffff00"))
+
+func modulate_body_parts(self_node, new_modulate_bool : bool = true, new_modulate_color : Color = Color("5b5b5b")):
+	var all_body_parts : Array = get_tree().get_nodes_in_group("AllyBodyPart")
+	if modulate_tween:
+		if modulate_tween.is_running():
+			modulate_tween.kill()
+	for i : Node3D in all_body_parts:
+		
+		if i != self_node:
+			modulate_tween = i.create_tween()
+			modulate_tween.tween_property(i.get_node("AnimatedSprite3D").material_override, "shader_parameter/tint_color", new_modulate_color, 0.45).set_ease(Tween.EASE_OUT_IN)
 #endregion
 
 func camera_control(new_position : Vector3 = Vector3.ZERO, new_size : float = 2, duration: float = 0.35):
@@ -550,19 +611,23 @@ func camera_control(new_position : Vector3 = Vector3.ZERO, new_size : float = 2,
 
 func set_entities_inputs_comants(type_action : String = "", entities_array : Array = []):
 	var array_for_inputs : Array = []
-	# FightResourceStats.input
+	var array_for_input_order : Array = ["W", "A", "S", "D"]
+	var index_number : int = 0
 	for entity : Node3D in entities_array:
 		if entity.is_entity_ally:
-			var new_entry : Dictionary = {
-				str(entity.name) :{
-					"origin_node" : entity,
-					"input_origin" : entity.FightResourceStats.input,
-					"input_color" : entity.FightResourceStats.input_color
+			if index_number <= 3:
+				var new_entry : Dictionary = {
+					str(entity.name) :{
+						"origin_node" : entity,
+						"input_origin" : array_for_input_order[index_number],
+						"input_color" : entity.FightResourceStats.input_color
+					}
 				}
-			}
-			array_for_inputs.append(
-				new_entry
-			)
+				entity.set_meta("Input", array_for_input_order[index_number])
+				array_for_inputs.append(
+					new_entry
+				)
+		index_number += 1
 	
 	for i : Dictionary in array_for_inputs:
 		for key in i.keys():

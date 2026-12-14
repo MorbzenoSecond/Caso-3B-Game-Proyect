@@ -14,17 +14,31 @@
 [ext_resource type="PackedScene" uid="uid://djkvge2ugd6vm" path="res://Scr/UI/Components/type_attack_button.tscn" id="6_y04qv"]
 [ext_resource type="Texture2D" uid="uid://cwi8ha6ua3ra5" path="res://assets/Art/2DSprites/Icons/Potion4.png" id="7_n21qn"]
 [ext_resource type="Texture2D" uid="uid://iywa3qdn7wf6" path="res://assets/Art/2DSprites/Icons/Potion3.png" id="8_bul61"]
+[ext_resource type="Texture2D" uid="uid://bavue2e257214" path="res://assets/Art/2DSprites/Icons/Potion8.png" id="9_bul61"]
+[ext_resource type="Texture2D" uid="uid://c6mh5bj0dlcxy" path="res://assets/Art/2DSprites/Icons/Potion7.png" id="10_f8hs4"]
 
 [sub_resource type="Resource" id="Resource_k502p"]
 resource_name = "POC. BASICA"
 script = ExtResource("6_28uas")
 empty_icon = ExtResource("6_3ijgl")
 effect = 3.0
-avaliable = 3.0
+avaliable = 10.0
 liquid_color = Color(0.6784314, 0.14117648, 0.16078432, 1)
-attack_target = 4
+max_invokables = 1
+attack_target = 3
 attack_effect = 4
 movement_icon = ExtResource("4_k502p")
+metadata/_custom_type_script = "uid://cd0djrpc46sdi"
+
+[sub_resource type="Resource" id="Resource_jmbna"]
+resource_name = "POC. VELOZ"
+script = ExtResource("6_28uas")
+empty_icon = ExtResource("9_bul61")
+effect = 20.0
+liquid_color = Color(0.078431375, 0.20392157, 0.39215687, 1)
+attack_target = 4
+attack_effect = 3
+movement_icon = ExtResource("10_f8hs4")
 metadata/_custom_type_script = "uid://cd0djrpc46sdi"
 
 [sub_resource type="Resource" id="Resource_28uas"]
@@ -41,10 +55,11 @@ metadata/_custom_type_script = "uid://cd0djrpc46sdi"
 
 [sub_resource type="Resource" id="Resource_y04qv"]
 script = ExtResource("4_0mnh8")
-SpecialActions = Array[ExtResource("3_igu7g")]([SubResource("Resource_k502p"), SubResource("Resource_28uas")])
+SpecialActions = Array[ExtResource("3_igu7g")]([SubResource("Resource_k502p"), SubResource("Resource_jmbna"), SubResource("Resource_28uas")])
 metadata/_custom_type_script = "uid://bw3watrbs53ld"
 
 [node name="FightInterface" type="Control" unique_id=1762687643]
+visible = false
 layout_mode = 3
 anchor_right = 0.497
 anchor_bottom = 0.50200003
@@ -61,8 +76,8 @@ layout_mode = 0
 offset_left = 4.0
 offset_top = 85.0
 offset_right = 571.0
-offset_bottom = 341.0
-color = Color(0.40018785, 0.40018785, 0.40018785, 0.44000003)
+offset_bottom = 85.0
+color = Color(0.2901961, 0.32941177, 0.38431373, 1)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1754724638]
 layout_mode = 0
@@ -70,10 +85,10 @@ offset_top = 4.0
 offset_right = 573.0
 offset_bottom = 77.0
 mouse_filter = 1
-color = Color(0.5449209, 0.5449209, 0.5449209, 0.58500004)
+color = Color(0.2, 0.22352941, 0.25490198, 1)
 
 [node name="Line2D2" type="Line2D" parent="." unique_id=333108434]
-points = PackedVector2Array(2, 343, 2, 2, 573, 2, 573, 343)
+points = PackedVector2Array(2, 83, 2, 2, 573, 2, 573, 83)
 closed = true
 width = 4.0
 default_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
@@ -93,6 +108,7 @@ offset_bottom = 48.0
 scale = Vector2(4, 4)
 pivot_offset = Vector2(16, 8)
 texture_normal = ExtResource("2_jalyv")
+metadata/Color = Color(0.7058824, 0.1254902, 0.16470589, 1)
 
 [node name="ObjectsButton" type="TextureButton" parent="MenuControl" unique_id=191090776]
 layout_mode = 0
@@ -103,6 +119,7 @@ offset_bottom = 48.0
 scale = Vector2(4, 4)
 pivot_offset = Vector2(16, 8)
 texture_normal = ExtResource("4_lpacg")
+metadata/Color = Color(0.9764706, 0.6392157, 0.105882354, 1)
 
 [node name="SpecialMovementButton" type="TextureButton" parent="MenuControl" unique_id=272791096]
 layout_mode = 0
@@ -113,6 +130,7 @@ offset_bottom = 48.0
 scale = Vector2(4, 4)
 pivot_offset = Vector2(16, 8)
 texture_normal = ExtResource("6_igu7g")
+metadata/Color = Color(0.101960786, 0.47843137, 0.24313726, 1)
 
 [node name="ScapeButton" type="TextureButton" parent="MenuControl" unique_id=1567571947]
 layout_mode = 0
@@ -123,12 +141,14 @@ offset_bottom = 49.0
 scale = Vector2(4, 4)
 pivot_offset = Vector2(7.9375, 8.0625)
 texture_normal = ExtResource("6_4vqmu")
+metadata/Color = Color(0.32156864, 0.5372549, 0.85882354, 1)
 
 [node name="MovementTypeControl" type="Control" parent="." unique_id=555783579]
+clip_contents = true
 anchors_preset = 0
 offset_top = 85.0
 offset_right = 573.0
-offset_bottom = 336.0
+offset_bottom = 85.0
 mouse_filter = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MovementTypeControl" unique_id=312829059]

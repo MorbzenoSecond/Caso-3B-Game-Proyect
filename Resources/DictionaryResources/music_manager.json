@@ -2,6 +2,9 @@
 	"ambiental_music":{
 		"Song_path" : "res://Assets/Sounds/Music/ambiental-music.wav"
 	},
+	"ravenous_crab":{
+		"Song_path" : "res://Assets/Sounds/Music/IA_The_Red_King’s_Trench.mp3"
+	},
 	"fight_theme":{
 		"Song_path" : "res://Assets/Sounds/Music/fight_theme.wav"
 	},

@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="EnemiesInMapData" format=3 uid="uid://dc8ychgbrs3im"]
 
 [ext_resource type="Script" uid="uid://f62esgbf3ed7" path="res://Resources/EnemiesInMap/SpecialActionScripts/EnemyAction.gd" id="1_wh4tj"]
-[ext_resource type="Shape3D" uid="uid://d1fhpek8h66yd" path="res://Resources/CollisionShapeSizes/ForWalkingCharacterInMapCollisions/ForBodyCollisions/48x48.tres" id="2_bx3cb"]
 [ext_resource type="SpriteFrames" uid="uid://dodm3dwr4014l" path="res://Resources/SpriteFramesResources/Player.tres" id="2_el0j4"]
 [ext_resource type="Script" uid="uid://ba00fspq8q8te" path="res://Resources/EnemiesInMap/EnemiesInMapData.gd" id="2_f2kfa"]
 [ext_resource type="Shape3D" uid="uid://jsnmr0624ump" path="res://Resources/CollisionShapeSizes/ForWalkingCharacterInMapCollisions/ForAreaCollisions/48x48.tres" id="4_knus5"]
@@ -16,6 +15,5 @@ enemy_data = {
 "name": "MoshPunch"
 }]
 }
-body_collision_type = ExtResource("2_bx3cb")
 character_area_collision_type = ExtResource("4_knus5")
 metadata/_custom_type_script = "uid://ba00fspq8q8te"

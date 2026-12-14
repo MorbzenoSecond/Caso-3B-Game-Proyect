@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://co4l75fcvwiwh"]
 
 [ext_resource type="Script" uid="uid://d4jm8l1i2txs8" path="res://Scr/Core/game_file_button.gd" id="1_r04n3"]
-[ext_resource type="Texture2D" uid="uid://xqs8yw2q453s" path="res://Assets/Art/3DModels/savepoint.png" id="2_n4tde"]
+[ext_resource type="Texture2D" uid="uid://xqs8yw2q453s" path="res://assets/Art/3DModels/savepoint.png" id="2_n4tde"]
 
 [node name="Control" type="Control" unique_id=1561853321]
 layout_mode = 3

@@ -1,6 +1,7 @@
-{"Characters":[
-	{"level":1.0,"name":"Master","party_status":"leader","type":"player"},
-	{"level":1.0,"name":"RavenousCrab","party_status":"member","type":"player"},
-	{"level":1.0,"name":"Player","party_status":"member","type":"player"},
-	{"level":1.0,"name":"AggroShell","party_status":"member","type":"player"},
+{"Characters":
+	[{"id":1.0,"level":1.0,"name":"Master","node_in_menu":"CharacterCardMenu:<Control#170775284491>","party_status":"member","type":"player"},
+	{"id":2.0,"level":1.0,"name":"Player","node_in_menu":"@Control@30:<Control#170909502227>","party_status":"leader","type":"player"},
+	{"id":3.0,"level":1.0,"name":"Sniper","node_in_menu":"@Control@31:<Control#171043719963>","party_status":"member","type":"player"},
+	{"id":4.0,"level":1.0,"name":"ClampCore","node_in_menu":"@Control@32:<Control#171177937699>","party_status":"available","type":"player"},
+	{"id":5.0,"level":1.0,"name":"MoshPunch","node_in_menu":"@Control@33:<Control#171312155435>","party_status":"available","type":"player"}
 	],"Items":[{"effect":"cure","item_name":"item_one","quantity":3.0,"target":"can_target_all_allies"},{"effect":"cure","icon":"res://Assets/Art/2DSprites/Icons/icons1.png","item_name":"item_two","quantity":2.0,"target":"can_only_target_allies"}],"locacion":"Exterior1"}

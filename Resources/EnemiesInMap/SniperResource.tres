@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemiesInMapData" format=3 uid="uid://cb1c2wkj8c3pf"]
+
+[ext_resource type="Script" uid="uid://f62esgbf3ed7" path="res://Resources/EnemiesInMap/SpecialActionScripts/EnemyAction.gd" id="1_nfnq4"]
+[ext_resource type="Script" uid="uid://ba00fspq8q8te" path="res://Resources/EnemiesInMap/EnemiesInMapData.gd" id="2_3ituu"]
+[ext_resource type="SpriteFrames" uid="uid://sy3dnlbjohkm" path="res://Resources/SpriteFramesResources/Sniper.tres" id="2_g85vm"]
+[ext_resource type="Shape3D" uid="uid://d1fhpek8h66yd" path="res://Resources/CollisionShapeSizes/ForWalkingCharacterInMapCollisions/ForBodyCollisions/48x48.tres" id="2_xarbt"]
+[ext_resource type="Shape3D" uid="uid://jsnmr0624ump" path="res://Resources/CollisionShapeSizes/ForWalkingCharacterInMapCollisions/ForAreaCollisions/48x48.tres" id="4_phtf4"]
+
+[resource]
+script = ExtResource("2_3ituu")
+character = ExtResource("2_g85vm")
+enemy_data = {}
+body_collision_type = ExtResource("2_xarbt")
+character_area_collision_type = ExtResource("4_phtf4")
+metadata/_custom_type_script = "uid://ba00fspq8q8te"

@@ -111,6 +111,7 @@ DIALOGUEBALLON=""
 MAPMUSTSELECT=""
 AllyBodyPart=""
 AlliBodyPart=""
+BodyPart=""
 
 [input]
 

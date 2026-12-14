@@ -18,7 +18,7 @@ func Physics_Update(delta: float) -> void:
 		parent.velocity.x = direction.x * parent.stats.RUN_MAX_SPEED
 		parent.velocity.z = direction.z * parent.stats.RUN_MAX_SPEED
 	else:
-		parent.basic_movement(delta,direction)
+		parent.basic_movement(delta)
 
 func Exit():
 	parent.velocity = Vector3.ZERO

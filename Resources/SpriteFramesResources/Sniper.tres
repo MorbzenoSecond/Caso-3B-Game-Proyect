@@ -1,0 +1,19 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://sy3dnlbjohkm"]
+
+[ext_resource type="Texture2D" uid="uid://32n52d8muf1b" path="res://assets/Art/2DSprites/Snipper.png" id="1_jt1j2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wqex"]
+atlas = ExtResource("1_jt1j2")
+region = Rect2(0, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wqex")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+metadata/offset_position_for_ui = Vector2(0, -14)

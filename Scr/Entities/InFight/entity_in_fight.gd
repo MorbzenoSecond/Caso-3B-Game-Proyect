@@ -9,6 +9,7 @@ extends Node3D
 @onready var flare = $Marker3D/Sprite3D
 
 @export var FightResourceStats : FightMovementsResource
+@export var is_entity_boss : bool = false
 
 const BODY_PART_SCENE = preload("res://Scr/Combat/body_part.tscn")
 
@@ -30,6 +31,7 @@ const max_defense_delay : float = 0.3
 var defense_delay : float = 0.3
 var defense_executed_delay : float = 1.4
 const max_defense_executed_delay : float = 1.4
+
 
 var can_input : bool = true
 
@@ -201,7 +203,7 @@ func opponent_attack_logic():
 	main_body_part.liveBarNode.show_energy_usage(actual_energy_capacity)
 	actual_energy_capacity -= selected_attack.energy_consumtion
 	main_body_part.liveBarNode.progress_bar_alterate(actual_energy_capacity, main_body_part.liveBarNode.energy_texture_process_bar)
-	FIGHT_SCENE_PATH.movement_card.setup(active_characters, selected_attack.resource_name, data["type"] )
+	FIGHT_SCENE_PATH.movement_card.setup(selected_attack.attack_effect, selected_attack.attackEffect, selected_attack.movement_icon, active_characters, data["type"] )
 
 func attack(damage_type, damage, Character_node : Node3D):
 	Character_node.get_damage(damage_type, selected_attack.damage_multiplicator, damage)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FightMovementsResource" format=3 uid="uid://b8of3l5mvjsq7"]
+
+[ext_resource type="Script" uid="uid://dmmvynklhh8f0" path="res://Resources/FightResources/MovementsScripts/BodyParts.gd" id="1_dcssx"]
+[ext_resource type="Script" uid="uid://c0gecm4ujy755" path="res://Resources/FightResources/MovementsScripts/FightMovements.gd" id="2_34fcc"]
+[ext_resource type="SpriteFrames" uid="uid://sy3dnlbjohkm" path="res://Resources/SpriteFramesResources/Sniper.tres" id="2_w6xpb"]
+[ext_resource type="Shape3D" uid="uid://rm7gdaate1eh" path="res://Resources/CollisionShapeSizes/ForFightCollisions/48x48.tres" id="3_be1l1"]
+[ext_resource type="Script" uid="uid://bw3watrbs53ld" path="res://Resources/FightResources/CharacterResources/FightResourceScript.gd" id="3_w6xpb"]
+
+[sub_resource type="Resource" id="Resource_be1l1"]
+script = ExtResource("1_dcssx")
+character = ExtResource("2_w6xpb")
+main_body_part = true
+selector_point_position = Vector3(0, 0.2, 0)
+local_life = 10.0
+shape3D = ExtResource("3_be1l1")
+metadata/_custom_type_script = "uid://dmmvynklhh8f0"
+
+[resource]
+script = ExtResource("3_w6xpb")
+base_speed = 10.0
+base_energy = 2.0
+base_natural_recuperation = 2.0
+base_damage = 1.0
+BodyParts = Array[ExtResource("1_dcssx")]([SubResource("Resource_be1l1")])
+metadata/_custom_type_script = "uid://bw3watrbs53ld"

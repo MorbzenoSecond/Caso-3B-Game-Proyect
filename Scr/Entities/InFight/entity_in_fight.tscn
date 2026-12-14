@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7gqbwv4oolhh"]
 
 [ext_resource type="Script" uid="uid://bab72etoipkmn" path="res://Scr/Entities/InFight/entity_in_fight.gd" id="1_0a5y4"]
+[ext_resource type="Resource" uid="uid://c3hkr4fvic8tn" path="res://Resources/FightResources/CharacterResources/MoshPunchFightResource.tres" id="2_nv48o"]
 [ext_resource type="Texture2D" uid="uid://bh4knwp5jnbue" path="res://assets/Art/2DSprites/Icons/shield.png" id="3_gfo7a"]
 [ext_resource type="AudioStream" uid="uid://bl1i8posrhbmp" path="res://assets/Sounds/Effects/tindeck_1.mp3" id="8_h3y8o"]
 
@@ -166,6 +167,7 @@ animations = [{
 
 [node name="CharacterInFight" type="Node3D" unique_id=1755138081]
 script = ExtResource("1_0a5y4")
+FightResourceStats = ExtResource("2_nv48o")
 
 [node name="Data" type="Node3D" parent="." unique_id=1519494574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)

@@ -21,7 +21,7 @@
 script = ExtResource("1_myptc")
 character = ExtResource("2_fbylq")
 main_body_part = true
-selector_point_position = Vector3(0, 0.15, -0.38)
+selector_point_position = Vector3(0, 0.2, -0.38)
 local_life = 20.0
 local_defense = 3.0
 shape3D = ExtResource("3_0sqlw")
@@ -69,6 +69,7 @@ metadata/_custom_type_script = "uid://bvw1ojd7mi68w"
 [sub_resource type="Resource" id="Resource_ppxr5"]
 resource_name = "Terremoto"
 script = ExtResource("15_3iyxk")
+unique_movement = true
 metadata/_custom_type_script = "uid://bog35ppgl7s3q"
 
 [resource]
@@ -80,6 +81,5 @@ base_energy = 30.0
 base_natural_recuperation = 3.0
 base_damage = 4.0
 BodyParts = Array[ExtResource("1_myptc")]([SubResource("Resource_pn0ah")])
-input = "W"
 input_color = Color(0.15686275, 0.36078432, 0.76862746, 1)
 metadata/_custom_type_script = "uid://bw3watrbs53ld"

@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bocw3q1j52x1o"]
 
-[ext_resource type="Texture2D" uid="uid://ce38uqkos2vbb" path="res://Assets/Art/2DSprites/RavenousCrab.png" id="1_fat1a"]
+[ext_resource type="Texture2D" uid="uid://ce38uqkos2vbb" path="res://assets/Art/2DSprites/RavenousCrab.png" id="1_fat1a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ywlt3"]
 atlas = ExtResource("1_fat1a")
@@ -17,3 +17,4 @@ animations = [{
 "name": &"Idle",
 "speed": 5.0
 }]
+metadata/offset_position_for_ui = Vector2(0, 0)

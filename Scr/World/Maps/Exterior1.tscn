@@ -16,6 +16,7 @@
 [ext_resource type="Shape3D" uid="uid://dxhuiair8w6nj" path="res://Resources/CollisionShapeSizes/ForChangeArea/2x1x1.tres" id="12_55qbt"]
 [ext_resource type="Resource" uid="uid://bn1ckyab1qwlm" path="res://Resources/EnemiesInMap/ClampCoreResource.tres" id="12_ggaug"]
 [ext_resource type="Resource" uid="uid://ce7i2fsvitjrq" path="res://Resources/DialoguesResources/evento.dialogue" id="12_pvct3"]
+[ext_resource type="Resource" uid="uid://dx7cxpceoidhv" path="res://Resources/EnemiesInMap/RavenousCrabResource.tres" id="13_jwi45"]
 [ext_resource type="Texture2D" uid="uid://bx3d7yrmj5udn" path="res://assets/Art/2DSprites/Captura de pantalla 2026-07-21 211148.png" id="13_pvct3"]
 [ext_resource type="PackedScene" uid="uid://ivr4vt84x64s" path="res://Scr/World/Elements/EventArea.tscn" id="14_s720p"]
 [ext_resource type="Resource" uid="uid://dvbgi7c5ybnkw" path="res://Resources/DialoguesResources/evento2.dialogue" id="20_hckga"]
@@ -65,7 +66,7 @@ script = ExtResource("1_2jqb3")
 scenary_music = "ambiental_music"
 scenary_environment = ExtResource("2_s720p")
 scenary_fight_ground = "res://Scr/Combat/fight_scene.tscn"
-scenary_fight_music = "fight_theme"
+scenary_fight_music = "ravenous_crab"
 
 [node name="Conections" type="Node3D" parent="." unique_id=780159217]
 
@@ -112,6 +113,7 @@ stats = ExtResource("12_ggaug")
 
 [node name="Enemy3" parent="Enemies" unique_id=369860761 instance=ExtResource("2_g5fj8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9977798, 0.5758198, 1.1330115)
+stats = ExtResource("13_jwi45")
 
 [node name="GridMaps" type="Node3D" parent="." unique_id=1574738020]
 

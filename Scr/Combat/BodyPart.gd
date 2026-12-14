@@ -9,7 +9,7 @@ extends Node3D
 @onready var liveBarNode = $LiveBar
 
 @export var max_position_offset := Vector3(1, 1, 0.2)
-@export var trauma_decay: float = 1
+@export var trauma_decay: float = 3
 
 const MESSAGE_SCENE = preload("res://Scr/UI/Components/in_game_message.tscn")
 
@@ -27,6 +27,24 @@ var body_part_is_main : bool = false
 func setup(body_part_data, position_index, render_priority_index):
 	await positions_and_collisions_setup(body_part_data, position_index, render_priority_index)
 	await level_stats_scalling_setup(body_part_data.local_life, body_part_data.local_defense, body_part_data.main_body_part)
+	
+	if body_part_data.health_bar_texture_under == null:
+		liveBarNode.position = selector_position.position
+		liveBarNode.setup(local_life, base_local_life)
+		if origin_entity.main_body_part != self:
+			liveBarNode.energy_control.queue_free()
+		else:
+			liveBarNode.setup_energy(origin_entity.true_energy_capacity, origin_entity.actual_energy_capacity)
+	else:
+		liveBarNode.queue_free()
+		var boss_bar_node = origin_entity.FIGHT_SCENE_PATH.create_health_bar(body_part_data)
+		liveBarNode = boss_bar_node
+		liveBarNode.setup(local_life, base_local_life)
+		liveBarNode.health_texture_process_bar.texture_progress = body_part_data.health_bar_texture_progress
+		liveBarNode.health_process_bar.texture_under = body_part_data.health_bar_texture_under
+
+		liveBarNode.health_process_bar.texture_progress = body_part_data.health_bar_texture_progress
+	
 	animated_sprite_3D.set_collision_size()
 	
 	animated_sprite_3D.play("Idle")
@@ -38,13 +56,6 @@ func level_stats_scalling_setup(new_local_life, new_local_defense, new_local_lev
 	local_defense = new_local_defense + origin_entity.data["level"]
 	base_local_life = new_local_life + origin_entity.data["level"]
 	base_local_defense = new_local_defense + origin_entity.data["level"]
-	liveBarNode.position = selector_position.position
-	
-	liveBarNode.setup(local_life, base_local_life)
-	if origin_entity.main_body_part != self:
-		liveBarNode.energy_control.queue_free()
-		return
-	liveBarNode.setup_energy(origin_entity.true_energy_capacity, origin_entity.actual_energy_capacity)
 
 func positions_and_collisions_setup(body_part_data, position_index, render_priority_index):
 	name = body_part_data.character.resource_name
@@ -148,7 +159,6 @@ func get_damage(damage_type, damage_multiplier : float = 1.0, damage : float = 1
 		point_score("chaos", "Bloqueado", )
 
 func use_item(effect):
-	print(effect)
 	local_life += effect
 	check_if_body_part_is_down()
 	point_score("chaos" ,str(effect))
@@ -156,6 +166,7 @@ func use_item(effect):
 
 func calculate_damage(damage_type, damage_multiplier, brute_damage):
 	add_trauma(100)
+	modulate_body_part(damage_type)
 	var real_damage = (brute_damage * damage_multiplier) - local_defense
 	
 	if real_damage <= 0:
@@ -174,6 +185,34 @@ func calculate_damage(damage_type, damage_multiplier, brute_damage):
 
 	print(self.name + " | "+ "A la parte: " +self.name +" le queda:  "+ str(local_life))
 	liveBarNode.update_life_bar(local_life, base_local_life)
+
+var modulate_tween : Tween
+
+func modulate_body_part(damage_type):
+	var new_modulate_color
+	match damage_type:
+		"neutral":
+			new_modulate_color = Color(1.0, 1, 1, 1.0)
+		"fire":
+			new_modulate_color = Color(0.898, 0.494, 0.067, 1.0)
+		"chaos":
+			new_modulate_color = Color(1.0, 0.115, 0.421, 1.0)
+		"electricity":
+			new_modulate_color = Color(0.769, 1.0, 0.871, 1.0)
+		"cure":
+			new_modulate_color = Color(0.071, 1.0, 0.435, 1.0)
+	if modulate_tween:
+		if modulate_tween.is_running():
+			modulate_tween.kill()
+	modulate_tween = animated_sprite_3D.create_tween()
+	modulate_tween.tween_property(animated_sprite_3D.material_override, "shader_parameter/enable_modulate", true, 0).set_ease(Tween.EASE_OUT_IN)
+	modulate_tween.tween_property(animated_sprite_3D.material_override, "shader_parameter/tint_color", new_modulate_color, 0.0).set_ease(Tween.EASE_OUT_IN)
+	modulate_tween.tween_interval(0.45)
+	modulate_tween.tween_property(animated_sprite_3D.material_override, "shader_parameter/tint_color", Color(1.0, 1, 1, 1.0), 0.0).set_ease(Tween.EASE_OUT_IN)
+	modulate_tween.tween_property(animated_sprite_3D.material_override, "shader_parameter/enable_modulate", false, 0).set_ease(Tween.EASE_OUT_IN)
+
+#endregion
+	pass
 
 func check_if_body_part_is_down():
 	if local_life <= 0:
@@ -208,7 +247,6 @@ func add_trauma(amount: float) -> void:
 
 func _apply_shake() -> void:
 	var shake := trauma * trauma
-	
 	# Aplica desplazamiento directo usando offset y rotación
 	animated_sprite_3D.offset.x = randf_range(-1.0, 1.0) * max_position_offset.x * shake
 	animated_sprite_3D.offset.y = randf_range(-1.0, 1.0) * max_position_offset.y * shake

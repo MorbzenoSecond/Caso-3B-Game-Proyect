@@ -11,7 +11,6 @@ extends Sprite3D
 @onready var level_label = $Level
 @onready var energy_control = $SubViewport/Control/Energy
 
-
 var progress_bar_tween : Tween
 
 func setup(local_life, base_local_life):

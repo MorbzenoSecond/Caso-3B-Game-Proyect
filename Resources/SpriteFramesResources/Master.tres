@@ -1,9 +1,9 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://rxsqsis17k4x"]
 
-[ext_resource type="Texture2D" uid="uid://bk3kiuf532j7w" path="res://assets/Art/2DSprites/Master.png" id="1_cddhs"]
+[ext_resource type="Texture2D" uid="uid://cgpvx5yx25n72" path="res://assets/Art/2DSprites/SpriteSheets/Entities/Knight.png" id="1_ragvn"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cddhs"]
-atlas = ExtResource("1_cddhs")
+[sub_resource type="AtlasTexture" id="AtlasTexture_38m0o"]
+atlas = ExtResource("1_ragvn")
 region = Rect2(0, 0, 64, 64)
 
 [resource]
@@ -11,9 +11,10 @@ resource_name = "Master"
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cddhs")
+"texture": SubResource("AtlasTexture_38m0o")
 }],
 "loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }]
+metadata/offset_position_for_ui = Vector2(0, 0)

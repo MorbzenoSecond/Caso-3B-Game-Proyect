@@ -30,5 +30,7 @@ enum attackEffect {
 
 @export var movement_uses_mouse_follower : bool = false
 
+@export var unique_movement : bool = false
+
 func execute(_effect, _self_node, _enemy: Node3D) -> void:
 	pass

@@ -44,3 +44,9 @@ func create_map():
 		sprite.z_index = 1
 		sprite.position =  Vector2(global_position.x,global_position.z) * 50 
 		map_sprite = sprite
+
+func get_random_nearby_position(positionType: Vector3):
+	var random_x = positionType.x + randf_range( -0.75, 0.75)
+	var random_y = positionType.y + randf_range( -0.75, 0.75)
+	var random_z = positionType.z + randf_range( -0.75, 0.75)
+	return Vector3(random_x, random_y, random_z)

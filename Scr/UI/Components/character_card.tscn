@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://52mmwlkmw6q"]
 
 [ext_resource type="Script" uid="uid://dxo4og1vtp227" path="res://Scr/UI/Components/character_card.gd" id="1_vl382"]
-[ext_resource type="Texture2D" uid="uid://clgb5n5808x2m" path="res://Assets/Art/2DSprites/carta.png" id="2_hvmww"]
-[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://Assets/Art/2DSprites/Cangrejos.png" id="3_tbrks"]
+[ext_resource type="Texture2D" uid="uid://clgb5n5808x2m" path="res://assets/Art/2DSprites/carta.png" id="2_hvmww"]
+[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://assets/Art/2DSprites/Cangrejos.png" id="3_tbrks"]
+[ext_resource type="Texture2D" uid="uid://b86bu8d84h12w" path="res://assets/Art/2DSprites/SpriteSheets/Entities/Player.png" id="4_hvmww"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v4l3w"]
 atlas = ExtResource("2_hvmww")
@@ -46,7 +47,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uds1d"]
 size = Vector2(20, 38)
 
-[sub_resource type="Shader" id="Shader_vl382"]
+[sub_resource type="Shader" id="Shader_tbrks"]
 code = "shader_type canvas_item;
 
 // License: CC0
@@ -108,7 +109,7 @@ void fragment() {
 }"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r004s"]
-shader = SubResource("Shader_vl382")
+shader = SubResource("Shader_tbrks")
 shader_parameter/progress = 1.0
 shader_parameter/progress2 = 1.0
 shader_parameter/terminator_color = Color(1, 1, 1, 1)
@@ -126,9 +127,9 @@ region = Rect2(40, 0, 40, 40)
 atlas = ExtResource("3_tbrks")
 region = Rect2(0, 0, 40, 40)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dswkm"]
-atlas = ExtResource("3_tbrks")
-region = Rect2(120, 0, 40, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yjsp"]
+atlas = ExtResource("4_hvmww")
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jbo7v"]
 atlas = ExtResource("3_tbrks")
@@ -162,7 +163,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dswkm")
+"texture": SubResource("AtlasTexture_4yjsp")
 }],
 "loop": 1,
 "name": &"Player",
@@ -201,7 +202,7 @@ offset_bottom = 19.0
 material = SubResource("ShaderMaterial_r004s")
 position = Vector2(10, 19)
 sprite_frames = SubResource("SpriteFrames_ktahu")
-animation = &"morb"
+animation = &"Player"
 
 [connection signal="input_event" from="TypeCard/Area2D" to="." method="_on_area_2d_input_event"]
 [connection signal="mouse_entered" from="TypeCard/Area2D" to="." method="_on_area_2d_mouse_entered"]

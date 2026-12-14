@@ -12,7 +12,7 @@
 script = ExtResource("1_frpb4")
 character = ExtResource("6_vjqxw")
 main_body_part = true
-selector_point_position = Vector3(0, 0.15, -0.038)
+selector_point_position = Vector3(0, 0.2, -0.038)
 local_life = 10.0
 shape3D = ExtResource("3_8isch")
 shape_position = Vector3(0, -0.06, 0)
@@ -23,6 +23,7 @@ resource_name = "Terremoto"
 script = ExtResource("6_s688m")
 damage_multiplicator = 2.0
 attack_target = 1
+attack_effect = 2
 movement_icon = ExtResource("6_jmbna")
 metadata/_custom_type_script = "uid://bog35ppgl7s3q"
 
@@ -35,6 +36,5 @@ base_energy = 1.0
 base_natural_recuperation = 1.0
 base_damage = 3.0
 BodyParts = Array[ExtResource("1_frpb4")]([SubResource("Resource_74huw")])
-input = "A"
 input_color = Color(1, 0.38163894, 0.022188306, 1)
 metadata/_custom_type_script = "uid://bw3watrbs53ld"

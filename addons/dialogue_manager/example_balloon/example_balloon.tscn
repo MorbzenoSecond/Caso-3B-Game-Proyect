@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1wt4ma6055l8" path="res://addons/dialogue_manager/example_balloon/example_balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_a8ve6"]
-[ext_resource type="Texture2D" uid="uid://bhyilwtpo3irs" path="res://Assets/Art/2DSprites/ballon.png" id="2_kmygl"]
+[ext_resource type="Texture2D" uid="uid://bhyilwtpo3irs" path="res://assets/Art/2DSprites/ballon.png" id="2_kmygl"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_72ixx"]
 [ext_resource type="Shader" uid="uid://bqho50vviyxxu" path="res://Resources/ShaderResources/outliner_2D.tres" id="4_kmygl"]
 [ext_resource type="SpriteFrames" uid="uid://bqdfn5sk2byo7" path="res://Resources/SpriteFramesResources/MoshPunch.tres" id="5_kmygl"]

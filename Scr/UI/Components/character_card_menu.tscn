@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://km56qt55jc6"]
+
+[ext_resource type="Script" uid="uid://cn78328wt58b4" path="res://Scr/UI/Components/CharacterCardMenu.gd" id="1_ig587"]
+[ext_resource type="Texture2D" uid="uid://clgb5n5808x2m" path="res://assets/Art/2DSprites/carta.png" id="2_efex0"]
+[ext_resource type="Texture2D" uid="uid://d28r030x414jh" path="res://assets/Art/2DSprites/Cangrejos.png" id="3_iieo0"]
+[ext_resource type="Texture2D" uid="uid://cgpvx5yx25n72" path="res://assets/Art/2DSprites/SpriteSheets/Entities/Knight.png" id="4_efex0"]
+[ext_resource type="Texture2D" uid="uid://b86bu8d84h12w" path="res://assets/Art/2DSprites/SpriteSheets/Entities/Player.png" id="4_kcsfe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4l3w"]
+atlas = ExtResource("2_efex0")
+region = Rect2(110, 0, 22, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dt3f"]
+atlas = ExtResource("2_efex0")
+region = Rect2(44, 0, 22, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_waq4j"]
+atlas = ExtResource("2_efex0")
+region = Rect2(22, 0, 22, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v4l3w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4l3w")
+}],
+"loop": 1,
+"name": &"Deviljho",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dt3f")
+}],
+"loop": 0,
+"name": &"enemy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_waq4j")
+}],
+"loop": 0,
+"name": &"player",
+"speed": 5.0
+}]
+
+[sub_resource type="Shader" id="Shader_tbrks"]
+code = "shader_type canvas_item;
+
+// License: CC0
+// Author: Ultipuk, https://ultipuk.xyz
+// Link: https://godotshaders.com/shader/desaturated-and-darkened-texture-progress
+
+#define USE_TERMINATOR
+ //#define USE_UV_BASED_TERMINATOR_SIZE
+ //#define USE_SAMPLER_TEXTURE
+
+/** Use this from the editor for interpolation. */
+uniform float progress: hint_range(-1.0, 1.0) = 0.5;
+uniform float progress2: hint_range(-1.0, 1.0) = 0.5;
+#ifdef USE_SAMPLER_TEXTURE
+/** Just a texture. */
+uniform sampler2D albedo_texture : source_color;
+#endif
+
+#ifdef USE_TERMINATOR
+group_uniforms terminator;
+/** Terminator color. */
+uniform vec4 terminator_color: source_color = vec4(1.0);
+	#ifdef USE_UV_BASED_TERMINATOR_SIZE
+	/** Terminator size in UV coords. */
+	uniform float terminator_size: hint_range(0.0, 1.0) = 0.012;
+	#else
+	/** Terminator size in pixels. */
+	uniform float terminator_size_px: hint_range(0.0, 64.0, 1.0) = 4.0;
+	#endif
+#endif
+
+void fragment() {
+	#ifdef USE_SAMPLER_TEXTURE
+	vec4 color = texture(albedo_texture, UV);
+	#else
+	vec4 color = COLOR;
+	#endif
+
+	float cutoff = SCREEN_UV.x;
+	float cutoff2 = -SCREEN_UV.x;
+
+	#ifdef USE_TERMINATOR
+
+	float terminator_size_uv;
+
+
+
+
+	#endif
+	if (progress < cutoff) {
+		color.a = 0.0; // Hide outside the progress limit
+	}
+	// Right-to-left progressive cutoff
+	else if (progress2 < cutoff2) {
+		color.a = 0.0; // Hide outside the second progress limit
+	}
+
+	COLOR = color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r004s"]
+shader = SubResource("Shader_tbrks")
+shader_parameter/progress = 1.0
+shader_parameter/progress2 = 1.0
+shader_parameter/terminator_color = Color(1, 1, 1, 1)
+shader_parameter/terminator_size_px = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uds1d"]
+atlas = ExtResource("3_iieo0")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq4t7"]
+atlas = ExtResource("3_iieo0")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iieo0"]
+atlas = ExtResource("4_efex0")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24ecu"]
+atlas = ExtResource("3_iieo0")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yjsp"]
+atlas = ExtResource("4_kcsfe")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbo7v"]
+atlas = ExtResource("3_iieo0")
+region = Rect2(120, 0, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ktahu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uds1d")
+}],
+"loop": 1,
+"name": &"AggroShell",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq4t7")
+}],
+"loop": 1,
+"name": &"ClampCore",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iieo0")
+}],
+"loop": 1,
+"name": &"Master",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24ecu")
+}],
+"loop": 1,
+"name": &"MoshPunch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4yjsp")
+}],
+"loop": 1,
+"name": &"Player",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbo7v")
+}],
+"loop": 1,
+"name": &"morb",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uds1d"]
+size = Vector2(20, 38)
+
+[node name="CharacterCardMenu" type="Control" unique_id=882654403]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 1
+script = ExtResource("1_ig587")
+
+[node name="TypeCard" type="AnimatedSprite2D" parent="." unique_id=1447652542]
+texture_filter = 1
+position = Vector2(11, 20)
+sprite_frames = SubResource("SpriteFrames_v4l3w")
+animation = &"player"
+
+[node name="MarginContainer" type="MarginContainer" parent="TypeCard" unique_id=575361164]
+clip_contents = true
+offset_left = -10.0
+offset_top = -19.0
+offset_right = 10.0
+offset_bottom = 19.0
+
+[node name="CharacterCard" type="AnimatedSprite2D" parent="TypeCard/MarginContainer" unique_id=380978823]
+material = SubResource("ShaderMaterial_r004s")
+position = Vector2(10, 19)
+sprite_frames = SubResource("SpriteFrames_ktahu")
+animation = &"Master"
+
+[node name="Area2D" type="Area2D" parent="TypeCard" unique_id=462373027]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TypeCard/Area2D" unique_id=1913262873]
+shape = SubResource("RectangleShape2D_uds1d")
+
+[connection signal="input_event" from="TypeCard/Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="TypeCard/Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="TypeCard/Area2D" to="." method="_on_area_2d_mouse_exited"]
